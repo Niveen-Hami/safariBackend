@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
@@ -6,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="اكتشف محافظات كوردستان وأجمل وجهاتها السياحية والطبيعية والتراثية.">
+    <meta name="description"
+        content="اكتشف محافظات كوردستان وأجمل وجهاتها السياحية والطبيعية والتراثية.">
 
     <title>محافظات كوردستان | Safari Kurdistan</title>
 
@@ -14,38 +14,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- CSS Files -->
+    <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/governorates.css') }}">
-
 </head>
 
-<body>
+<body class="governorates-page">
 
     <!-- Header -->
-    <header class="gov-header">
-
-        <div class="gov-header-inner">
-
-            <a href="/" class="gov-brand">
-                <span class="gov-logo">SK</span>
-                <span class="gov-brand-name">Safari Kurdistan</span>
-            </a>
-
-            <button class="gov-menu-button" type="button">
-                <span>☰</span>
-                القائمة
-            </button>
-
-        </div>
-
-    </header>
+    @include('partials.header')
 
 
     <!-- Hero Section -->
     <section class="gov-hero">
+
+        <div class="gov-hero-decoration gov-decoration-one"></div>
+        <div class="gov-hero-decoration gov-decoration-two"></div>
 
         <div class="gov-hero-content">
 
@@ -53,14 +40,17 @@
                 DISCOVER KURDISTAN
             </span>
 
-            <h1>اكتشف محافظات كوردستان</h1>
+            <h1>
+                اكتشف محافظات كوردستان
+            </h1>
 
             <p>
                 أربع محافظات، وتجارب سياحية وطبيعية وثقافية لا تُنسى.
             </p>
 
             <a href="#governorates" class="gov-hero-button">
-                استكشف المحافظات ←
+                استكشف المحافظات
+                <span>←</span>
             </a>
 
         </div>
@@ -68,45 +58,64 @@
     </section>
 
 
-    <!-- Intro Section -->
+    <!-- Governorates Introduction -->
     <section class="gov-intro" id="governorates">
 
-        <span class="gov-intro-label">
-            DISCOVER THE REGION
-        </span>
+        <div class="gov-container">
 
-        <h2>اكتشف كوردستان حسب المحافظة</h2>
+            <span class="gov-section-label">
+                DISCOVER THE REGION
+            </span>
 
-        <p>
-            تعرّف على محافظات كوردستان واكتشف أبرز معالمها
-            ووجهاتها السياحية والطبيعية.
-        </p>
+            <h2>
+                اكتشف كوردستان حسب المحافظة
+            </h2>
+
+            <p>
+                تعرّف على محافظات كوردستان واكتشف أبرز معالمها
+                ووجهاتها السياحية والطبيعية.
+            </p>
+
+        </div>
 
     </section>
 
 
-    <!-- Governorates Section -->
-    <section class="governorates-section">
+    <!-- Governorates Cards -->
+    <section class="gov-cards-section">
 
-        <div class="container">
+        <div class="gov-container">
 
             <div class="governorates-grid">
 
                 @foreach ($governorates as $governorate)
 
+                    @php
+                        $firstDestination = $governorate->destinations->first();
+                    @endphp
+
                     <article class="governorate-card">
 
-                        @if ($governorate->destinations->first() &&
-                             $governorate->destinations->first()->image)
+                        <div class="governorate-image-wrapper">
 
-                            <img
-                                src="{{ asset($governorate->destinations->first()->image) }}"
-                                alt="{{ $governorate->name }}"
-                                class="governorate-image"
-                                loading="lazy"
-                            >
+                            @if ($firstDestination && $firstDestination->image)
 
-                        @endif
+                                <img
+                                    src="{{ asset($firstDestination->image) }}"
+                                    alt="{{ $governorate->name }}"
+                                    class="governorate-image"
+                                    loading="lazy"
+                                >
+
+                            @else
+
+                                <div class="governorate-image-placeholder">
+                                    {{ $governorate->name }}
+                                </div>
+
+                            @endif
+
+                        </div>
 
                         <div class="governorate-content">
 
@@ -114,7 +123,11 @@
                                 محافظة
                             </span>
 
-                            <h3>{{ $governorate->name }}</h3>
+                            <h3>
+                                {{ $governorate->name }}
+                            </h3>
+
+                            <div class="governorate-divider"></div>
 
                             <p>
                                 اكتشف الوجهات السياحية في
@@ -125,7 +138,8 @@
                                 href="#governorate-{{ $governorate->id }}"
                                 class="governorate-link"
                             >
-                                استكشف الوجهات ←
+                                استكشف الوجهات
+                                <span>←</span>
                             </a>
 
                         </div>
@@ -142,20 +156,23 @@
 
 
     <!-- Destinations Section -->
-    <section class="governorates-section destinations-section">
+    <section class="gov-destinations-section" id="all-destinations">
 
-        <div class="container">
+        <div class="gov-container">
 
-            <div class="destinations-heading">
+            <div class="gov-destinations-heading">
 
-                <span class="gov-intro-label">
+                <span class="gov-section-label">
                     EXPLORE THE PLACES
                 </span>
 
-                <h2>الوجهات السياحية</h2>
+                <h2>
+                    الوجهات السياحية
+                </h2>
 
                 <p>
-                    اكتشف أجمل الأماكن السياحية في محافظات كوردستان.
+                    اكتشف أجمل الأماكن السياحية والطبيعية
+                    والتراثية في محافظات كوردستان.
                 </p>
 
             </div>
@@ -164,56 +181,90 @@
             @foreach ($governorates as $governorate)
 
                 <div
-                    class="governorate-destinations"
+                    class="gov-destination-group"
                     id="governorate-{{ $governorate->id }}"
                 >
 
-                    <h2 class="governorate-destinations-title">
-                        {{ $governorate->name }}
-                    </h2>
+                    <div class="gov-destination-group-heading">
+
+                        <h3>
+                            {{ $governorate->name }}
+                        </h3>
+
+                        <span>
+                            {{ $governorate->destinations->count() }}
+                            وجهة
+                        </span>
+
+                    </div>
 
 
-                    <ul class="destinations-grid">
+                    @if ($governorate->destinations->isNotEmpty())
 
-                        @foreach ($governorate->destinations as $destination)
+                        <div class="gov-destinations-grid">
 
-                            <li class="destination-card">
+                            @foreach ($governorate->destinations as $destination)
 
-                                <a
-                                    href="{{ route('destinations.show', $destination->id) }}"
-                                    class="destination-link"
-                                >
+                                <article class="gov-destination-card">
 
-                                    @if ($destination->image)
+                                    <a
+                                        href="{{ route('destinations.show', $destination->id) }}"
+                                        class="gov-destination-link"
+                                    >
 
-                                        <img
-                                            src="{{ asset($destination->image) }}"
-                                            alt="{{ $destination->name }}"
-                                            class="destination-image"
-                                            loading="lazy"
-                                        >
+                                        <div class="gov-destination-image-wrapper">
 
-                                    @endif
+                                            @if ($destination->image)
 
-                                    <strong>
-                                        {{ $destination->name }}
-                                    </strong>
+                                                <img
+                                                    src="{{ asset($destination->image) }}"
+                                                    alt="{{ $destination->name }}"
+                                                    class="gov-destination-image"
+                                                    loading="lazy"
+                                                >
 
-                                    <p>
-                                        {{ $destination->description }}
-                                    </p>
+                                            @else
 
-                                    <span class="details-button">
-                                        عرض التفاصيل
-                                    </span>
+                                                <div class="gov-destination-placeholder">
+                                                    {{ $destination->name }}
+                                                </div>
 
-                                </a>
+                                            @endif
 
-                            </li>
+                                        </div>
 
-                        @endforeach
+                                        <div class="gov-destination-content">
 
-                    </ul>
+                                            <h4>
+                                                {{ $destination->name }}
+                                            </h4>
+
+                                            <p>
+                                                {{ $destination->description }}
+                                            </p>
+
+                                            <span class="gov-details-button">
+                                                عرض التفاصيل
+                                                <span>←</span>
+                                            </span>
+
+                                        </div>
+
+                                    </a>
+
+                                </article>
+
+                            @endforeach
+
+                        </div>
+
+                    @else
+
+                        <p class="gov-no-destinations">
+                            لا توجد وجهات مسجلة لهذه المحافظة حالياً.
+                        </p>
+
+                    @endif
 
                 </div>
 
@@ -225,14 +276,7 @@
 
 
     <!-- Footer -->
-    <footer class="destination-footer">
-
-        <p>
-            © {{ date('Y') }} Safari Kurdistan
-            - جميع الحقوق محفوظة
-        </p>
-
-    </footer>
-
+    @include('partials.footer')
+    
 </body>
 </html>
