@@ -44,7 +44,7 @@ class Appearance extends Page
         'hero' => ['home.title', 'home.intro', 'home.button', 'home.link'],
         'home' => [
             'home.map_title', 'home.map_text', 'home.season_title', 'home.picks_title', 'home.region',
-            'home.picks_all', 'home.ways_title', 'home.ways_all',
+            'home.picks_all', 'home.businesses_title', 'home.businesses_all', 'home.ways_title', 'home.ways_all',
         ],
     ];
 

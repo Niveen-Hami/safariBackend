@@ -7,7 +7,9 @@ use App\Enums\RoadType;
 use App\Filament\Forms\LocationFields;
 use App\Filament\Forms\MediaRepeater;
 use App\Filament\Forms\Translations;
+use App\Filament\Resources\Businesses\BusinessForm;
 use App\Models\Governorate;
+use App\Support\Nearby;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -38,6 +40,10 @@ class DestinationForm
                         ->helperText(__('admin.help.map_url'))
                         ->url()->maxLength(500)
                         ->columnSpanFull(),
+                ]),
+                Tab::make(__('admin.models.businesses'))->schema([
+                    BusinessForm::places('businesses', __('admin.fields.shown_here'), __('admin.help.shown_here', ['km' => Nearby::KILOMETRES])),
+                    BusinessForm::places('hiddenBusinesses', __('admin.fields.hidden_here'), __('admin.help.hidden_at')),
                 ]),
                 Tab::make(__('admin.tabs.media'))->schema([MediaRepeater::make('destinations')]),
                 Tab::make(__('admin.tabs.publish'))->schema([

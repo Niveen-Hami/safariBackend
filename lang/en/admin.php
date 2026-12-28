@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'groups' => ['guide' => 'Guide', 'lists' => 'Lists', 'site' => 'Website'],
+    'groups' => ['guide' => 'Guide', 'lists' => 'Lists', 'site' => 'Website', 'visitors' => 'From visitors'],
     'models' => [
         'destination' => 'place', 'destinations' => 'Places',
         'governorate' => 'governorate', 'governorates' => 'Governorates',
@@ -12,6 +12,10 @@ return [
         'message' => 'message', 'messages' => 'Messages',
         'site_texts' => 'Site texts',
         'appearance' => 'Appearance',
+        'business' => 'business', 'businesses' => 'Businesses', 'business_type' => 'type of business',
+        'business_types' => 'Types of business', 'business_request' => 'request', 'business_requests' => 'Listing requests',
+        'review' => 'review', 'reviews' => 'Reviews', 'contribution' => 'photo or video',
+        'contributions' => 'Visitor photos', 'report' => 'report', 'reports' => 'Reports',
     ],
     'tabs' => [
         'texts' => 'Texts', 'visit' => 'Visit', 'location' => 'Location', 'media' => 'Photos and video', 'publish' => 'Publishing',
@@ -20,6 +24,7 @@ return [
         'hero' => 'Top of the homepage',
         'home' => 'Homepage sections',
         'strips' => 'Woven strips',
+        'details' => 'Details',
     ],
     'sections' => [
         'kind' => 'Type and amenities', 'practical' => 'Practical details', 'contact' => 'Contact',
@@ -34,7 +39,7 @@ return [
     'translation' => ['label' => 'Translation', 'draft' => 'Needs review', 'reviewed' => 'Reviewed'],
     'kinds' => ['image' => 'Photo', 'video' => 'Video'],
     'unknown' => 'Not known',
-    'filters' => ['running' => 'Current and upcoming only'],
+    'filters' => ['running' => 'Current and upcoming only', 'recheck' => 'Details to check again', 'open_reports' => 'Not handled yet'],
     'gaps' => [
         'text_en' => 'English text', 'text_ar' => 'Arabic text', 'text_ckb' => 'Sorani text', 'text_kmr' => 'Kurmanji text',
         'photo' => 'Photo', 'coordinates' => 'Map position', 'category' => 'Type', 'season' => 'Best months',
@@ -66,6 +71,12 @@ return [
         'visible' => 'Visible',
         'picks' => 'Featured places',
         'main_strip' => 'Main strip',
+        'rating' => 'Rating', 'verified_at' => 'Last checked', 'price_level' => 'Prices',
+        'is_recommended' => 'Recommended by the team', 'group' => 'Shown under', 'in_lists' => 'Offered in lists',
+        'shown_at' => 'Always show at', 'hidden_at' => 'Never show at', 'shown_here' => 'Always show here',
+        'hidden_here' => 'Never show here', 'near' => 'Closest sight', 'contact_name' => 'Contact person',
+        'notes' => 'Notes for the team', 'reject_reason' => 'Reason', 'about' => 'About',
+        'reply' => 'Public reply', 'caption' => 'Caption', 'reason' => 'Problem',
     ],
     'help' => [
         'summary' => 'One or two lines, shown on cards and in search results.',
@@ -91,10 +102,23 @@ return [
         'picks' => 'Up to six, in this order. The first one is shown large. Empty spots are filled with other places.',
         'season_title' => 'Empty fields keep the original wording, shown in grey. Write :month where the name of the month belongs.',
         'strips' => 'A wide photo of one strip, cut along its edges. Left and right ends must meet. Empty means the original strip.',
+        'verified_at' => 'After six months the dashboard asks somebody to check again.',
+        'is_recommended' => 'Only for places somebody on the team has visited.',
+        'shown_at' => 'Everything within :km km is shown automatically. Add places further away here.',
+        'shown_here' => 'Everything within :km km is shown automatically. Add businesses further away here.',
+        'hidden_at' => 'Hides them even when they are close.',
+        'reject_reason' => 'The visitor sees this next to what they sent.',
+        'notes' => 'Only visible here.',
+        'accept' => 'This creates a draft with the details and photos. It is published once you have checked the texts and set it to Published.',
+        'reply' => 'Shown under the review. Leave empty to remove it.',
     ],
     'actions' => [
         'save' => 'Save', 'add_media' => 'Add photo or video', 'read_link' => 'Read the link', 'use_gps' => 'I am at this place now',
         'view_on_site' => 'View on site', 'set_notice' => 'Post a notice', 'mark_replied' => 'Mark as replied',
+        'approve' => 'Approve', 'reject' => 'Reject', 'accept' => 'Accept and create',
+        'reply' => 'Reply', 'look' => 'Look', 'whatsapp' => 'Write on WhatsApp',
+        'mark_contacted' => 'Mark as contacted', 'open_business' => 'Open the business', 'mark_checked' => 'Details are correct today',
+        'mark_handled' => 'Mark as handled', 'take_down' => 'Take it off the site',
     ],
     'messages' => [
         'saved' => 'Saved', 'notice_saved' => 'The notice is on the site',
@@ -116,11 +140,13 @@ return [
         'home_picks_all' => 'Featured places: link',
         'home_ways_title' => 'Experiences: headline',
         'home_ways_all' => 'Experiences: link',
+        'home_businesses_title' => 'Businesses: headline', 'home_businesses_all' => 'Businesses: link',
     ],
     'stats' => [
         'published' => 'Places on the site', 'views' => 'Page views', 'directions' => 'Directions opened', 'last_30' => 'Last 30 days',
         'notices' => 'Notices showing now', 'unread' => 'New messages', 'popular' => 'Most visited, last 30 days', 'no_visits' => 'No visits yet',
         'unfinished' => 'Places to finish', 'missing' => 'Missing', 'all_done' => 'Everything is complete',
+        'waiting' => 'Waiting for you',
     ],
     'hidden' => 'Hidden',
     'colors' => [
@@ -136,5 +162,8 @@ return [
     'home_sections' => [
         'governorates' => 'Governorates and drawn map', 'season' => 'Places by month', 'picks' => 'Featured places',
         'ways' => 'Experiences', 'app' => 'App announcement',
+        'businesses' => 'Most visited businesses',
     ],
+    'moderation' => ['pending' => 'Waiting', 'approved' => 'Approved', 'rejected' => 'Rejected'],
+    'request_status' => ['new' => 'New', 'contacted' => 'Contacted', 'accepted' => 'Accepted', 'rejected' => 'Rejected'],
 ];

@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors(['primary' => Color::hex('#176b64'), 'danger' => Color::hex('#a63a26')])
             ->navigationGroups([
                 NavigationGroup::make(fn () => __('admin.groups.guide')),
+                NavigationGroup::make(fn () => __('admin.groups.visitors')),
                 NavigationGroup::make(fn () => __('admin.groups.lists')),
                 NavigationGroup::make(fn () => __('admin.groups.site')),
             ])
