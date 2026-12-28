@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // Any {z}/{x}/{y} tile server. Move to a paid one before traffic grows:
+    // https://operations.osmfoundation.org/policies/tiles/
+    'map' => [
+        'tiles' => env('MAP_TILES', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+    ],
+
 ];

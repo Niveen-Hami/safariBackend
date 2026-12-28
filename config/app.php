@@ -123,4 +123,18 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | First admin account
+    |--------------------------------------------------------------------------
+    |
+    | Read by the database seeder only.
+    |
+    */
+
+    'admin' => [
+        'email' => env('ADMIN_EMAIL', 'admin@safari.test'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];
