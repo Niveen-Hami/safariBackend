@@ -2,23 +2,14 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // SetLocale replaces this on public pages; the admin panel and queued work rely on it.
+        URL::defaults(['locale' => config('app.fallback_locale')]);
     }
 }
