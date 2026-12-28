@@ -29,12 +29,12 @@ return [
     'governorates' => ['duhok' => '#5d6b30', 'erbil' => '#a63a26', 'sulaymaniyah' => '#2b4a73', 'halabja' => '#8c2f4b'],
 
     // Homepage sections in their usual order, each one a view in resources/views/home.
-    'sections' => ['governorates', 'season', 'picks', 'ways', 'app'],
+    'sections' => ['governorates', 'season', 'picks', 'businesses', 'ways', 'app'],
 
     // Pages the two homepage links can lead to.
     'targets' => [
         'map' => 'map', 'destinations' => 'destinations.index', 'governorates' => 'governorates.index',
-        'experiences' => 'experiences.index', 'about' => 'about', 'contact' => 'contact',
+        'experiences' => 'experiences.index', 'businesses' => 'businesses.index', 'about' => 'about', 'contact' => 'contact',
     ],
 
 ];

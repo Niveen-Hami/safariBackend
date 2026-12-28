@@ -2,12 +2,13 @@
 
 namespace App\Support;
 
+use App\Models\Business;
 use App\Models\Destination;
 
 class Distance
 {
     /** Straight line, in kilometres. */
-    public static function between(Destination $a, Destination $b): float
+    public static function between(Destination|Business $a, Destination|Business $b): float
     {
         $lat = deg2rad($b->latitude - $a->latitude);
         $lng = deg2rad($b->longitude - $a->longitude);

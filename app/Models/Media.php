@@ -2,54 +2,22 @@
 
 namespace App\Models;
 
-use App\Support\PhotoStore;
+use App\Models\Concerns\StoresFile;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Support\Facades\Storage;
 use Spatie\Translatable\HasTranslations;
 
 class Media extends Model
 {
-    use HasTranslations;
+    use HasTranslations, StoresFile;
 
     protected $guarded = ['id'];
 
     public array $translatable = ['alt'];
 
-    protected static function booted(): void
-    {
-        static::saving(function (self $media) {
-            if ($media->kind === 'image' && $media->isDirty('path') && $media->path) {
-                [$media->width, $media->height] = PhotoStore::dimensions($media->path);
-            }
-        });
-
-        static::updated(function (self $media) {
-            if ($media->wasChanged('path') && $media->getOriginal('path')) {
-                PhotoStore::delete($media->getOriginal('path'));
-            }
-        });
-
-        static::deleted(function (self $media) {
-            if ($media->path) {
-                PhotoStore::delete($media->path);
-            }
-        });
-    }
-
     public function mediable(): MorphTo
     {
         return $this->morphTo();
-    }
-
-    public function src(): ?string
-    {
-        return $this->path ? Storage::disk('public')->url($this->path) : $this->url;
-    }
-
-    public function thumb(): ?string
-    {
-        return $this->path ? Storage::disk('public')->url(PhotoStore::thumbPath($this->path)) : $this->url;
     }
 
     public function youtubeId(): ?string

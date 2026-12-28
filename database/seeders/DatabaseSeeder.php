@@ -17,6 +17,6 @@ class DatabaseSeeder extends Seeder
             ->forceFill(['name' => 'Admin', 'password' => $password, 'role' => 'admin', 'is_active' => true])
             ->save();
 
-        $this->call(DemoContentSeeder::class);
+        $this->call([DemoContentSeeder::class, BusinessSeeder::class]);
     }
 }

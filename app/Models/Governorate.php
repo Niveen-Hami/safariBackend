@@ -29,6 +29,11 @@ class Governorate extends Model
         ];
     }
 
+    public function businesses(): HasMany
+    {
+        return $this->hasMany(Business::class);
+    }
+
     public function destinations(): HasMany
     {
         return $this->hasMany(Destination::class);

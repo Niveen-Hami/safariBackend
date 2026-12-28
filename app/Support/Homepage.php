@@ -18,10 +18,19 @@ class Homepage
     public static function sections(): array
     {
         $known = config('theme.sections');
-        $saved = array_filter(Setting::read('sections', []), fn (array $section) => in_array($section['key'] ?? null, $known, true));
-        $new = array_diff($known, array_column($saved, 'key'));
+        $sections = array_values(array_filter(Setting::read('sections', []), fn (array $section) => in_array($section['key'] ?? null, $known, true)));
 
-        return [...array_values($saved), ...array_map(fn (string $key) => ['key' => $key, 'visible' => true], array_values($new))];
+        // A section added after the last save goes where it belongs by default: after the one before it.
+        foreach ($known as $i => $key) {
+            $keys = array_column($sections, 'key');
+
+            if (! in_array($key, $keys, true)) {
+                $before = array_search($known[$i - 1] ?? null, $keys, true);
+                array_splice($sections, $before === false ? 0 : $before + 1, 0, [['key' => $key, 'visible' => true]]);
+            }
+        }
+
+        return $sections;
     }
 
     /** @return list<string> */

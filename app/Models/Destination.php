@@ -5,13 +5,14 @@ namespace App\Models;
 use App\Enums\PublishStatus;
 use App\Enums\RoadType;
 use App\Models\Concerns\HasMedia;
+use App\Models\Concerns\HasVoices;
+use App\Models\Concerns\Located;
 use App\Models\Concerns\Publishable;
 use App\Models\Concerns\TracksTranslations;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -19,7 +20,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Destination extends Model
 {
-    use HasFactory, HasMedia, HasTranslations, Publishable, TracksTranslations;
+    use HasFactory, HasMedia, HasTranslations, HasVoices, Located, Publishable, TracksTranslations;
 
     protected $guarded = ['id'];
 
@@ -52,11 +53,6 @@ class Destination extends Model
         ];
     }
 
-    public function governorate(): BelongsTo
-    {
-        return $this->belongsTo(Governorate::class);
-    }
-
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class)->orderBy('sort');
@@ -70,6 +66,17 @@ class Destination extends Model
     public function experiences(): BelongsToMany
     {
         return $this->belongsToMany(Experience::class);
+    }
+
+    /** Shown here whatever the distance. */
+    public function businesses(): BelongsToMany
+    {
+        return $this->belongsToMany(Business::class)->withPivotValue('is_hidden', false);
+    }
+
+    public function hiddenBusinesses(): BelongsToMany
+    {
+        return $this->belongsToMany(Business::class)->withPivotValue('is_hidden', true);
     }
 
     public function notices(): HasMany
@@ -90,24 +97,6 @@ class Destination extends Model
         return $this->hasMany(DestinationStat::class);
     }
 
-    /** Published, and in a governorate that is switched on. */
-    #[Scope]
-    protected function visible(Builder $query): void
-    {
-        $query->published()->whereRelation('governorate', 'is_active', true);
-    }
-
-    /** Looks for the name in every language, whichever one is being read. */
-    #[Scope]
-    protected function named(Builder $query, string $term): void
-    {
-        $query->where(function (Builder $query) use ($term) {
-            foreach (array_keys(config('locales.supported')) as $locale) {
-                $query->orWhereLike("name->$locale", "%$term%");
-            }
-        });
-    }
-
     #[Scope]
     protected function inSeason(Builder $query, int $month): void
     {
@@ -120,19 +109,9 @@ class Destination extends Model
         $query->with(['governorate', 'categories', 'media', 'currentNotice']);
     }
 
-    public function hasCoordinates(): bool
-    {
-        return $this->latitude !== null && $this->longitude !== null;
-    }
-
     public function isFree(): bool
     {
         return $this->entry_fee === 0;
-    }
-
-    public function isVisible(): bool
-    {
-        return $this->isPublished() && $this->governorate->is_active;
     }
 
     public function requiredTranslations(): array
@@ -173,10 +152,5 @@ class Destination extends Model
         $checks = count(config('locales.supported')) + 4;
 
         return (int) round(100 * ($checks - count($this->gaps())) / $checks);
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 }
