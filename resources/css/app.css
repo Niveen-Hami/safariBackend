@@ -1,0 +1,17 @@
+@import '@fontsource/alegreya/latin-800.css';
+@import '@fontsource/alegreya/latin-ext-800.css';
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-ext-400.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+@import '@fontsource/alegreya-sans/latin-ext-700.css';
+@import '@fontsource-variable/noto-kufi-arabic';
+@import '@fontsource-variable/noto-naskh-arabic';
+
+@import './base.css';
+@import './frame.css';
+@import './panorama.css';
+@import './home.css';
+@import './places.css';
+@import './visit.css';
+@import './atlas.css';
+@import './pages.css';

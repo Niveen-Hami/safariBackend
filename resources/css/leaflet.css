@@ -1,0 +1,29 @@
+/* sit the street map back into the palette */
+.map .leaflet-tile-pane, .mini-map .leaflet-tile-pane { filter: sepia(0.28) saturate(0.8) hue-rotate(-6deg) contrast(0.96); }
+
+.pin { display: grid; place-items: start center; transition: transform 0.2s; transform-origin: 50% 100%; }
+.pin svg { width: 30px; height: 42px; overflow: visible; filter: drop-shadow(0 2px 1.5px rgb(11 38 34 / 0.4)); }
+.pin.lit { z-index: 1000 !important; }
+.pin.lit svg { transform: scale(1.35); transform-origin: 50% 100%; }
+.pin-busy .pin-eye { fill: var(--sand); }
+.pin-full .pin-body, .pin-closed .pin-body { fill: #4a4f4d; }
+.you { width: 18px; height: 18px; border: 3px solid #fff; border-radius: 50%; background: #1f6fd1; box-shadow: 0 0 0 6px rgb(31 111 209 / 0.25); }
+
+.leaflet-container a { color: inherit; }
+.leaflet-container { font: inherit; }
+.leaflet-container .leaflet-control-attribution { font-size: 0.75rem; }
+.leaflet-container .leaflet-control-attribution a { color: #22504a; }
+.leaflet-popup-content-wrapper { border-radius: 2px; padding: 0; overflow: hidden; color: var(--ink); box-shadow: 0 6px 22px rgb(11 38 34 / 0.3); }
+.leaflet-popup-content { width: 17rem !important; margin: 0; font-size: 1.05rem; line-height: 1.4; }
+:lang(ar) .leaflet-popup-content, :lang(ckb) .leaflet-popup-content { line-height: 1.75; text-align: right; }
+.leaflet-container a.leaflet-popup-close-button { width: 2rem; height: 2rem; font: 700 1.4rem/2rem sans-serif; color: #fff; background: var(--pine); }
+
+.card img { width: 100%; height: 9rem; object-fit: cover; }
+.card-body { padding: 0.8rem 1rem 1rem; }
+.card-body p { margin: 0; }
+.card-body strong { display: block; font: 800 1.45rem/1.15 var(--display); }
+:lang(ar) .card-body strong, :lang(ckb) .card-body strong { font-size: 1.15rem; line-height: 1.5; }
+.card-body .meta { margin-block: 0.15rem 0.4rem; font-size: 1rem; color: var(--stone); }
+.card-body .notice { margin-block-end: 0.4rem; }
+.card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-block-start: 0.8rem; }
+.leaflet-container .card-links .button { padding: 0.45rem 0.8rem 0.5rem; color: #fff; }

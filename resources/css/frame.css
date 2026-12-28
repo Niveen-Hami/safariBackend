@@ -1,0 +1,145 @@
+.masthead {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.9rem var(--edge);
+    background: var(--pine);
+    color: var(--paper);
+}
+
+.page-home .masthead {
+    position: absolute;
+    inset-inline: 0;
+    background: none;
+    color: var(--on-sky, var(--ink));
+}
+
+.wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.45rem;
+    white-space: nowrap;
+}
+
+:lang(ar) .wordmark, :lang(ckb) .wordmark { font-size: 1.2rem; }
+
+.menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.menu nav { display: flex; gap: 0.2rem 1.6rem; }
+
+.menu nav a {
+    padding-block: 0.35rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, currentColor 62%, transparent 0) 0 100% / var(--stitch) 2px repeat-x;
+    background-size: var(--stitch) 0;
+}
+
+.menu nav a:hover,
+.menu nav a[aria-current] { background-size: var(--stitch) 2px; }
+
+.tongues { display: flex; gap: 0.15rem; }
+
+.tongues a {
+    display: grid;
+    place-items: center;
+    min-width: 2.4rem;
+    height: 2.4rem;
+    font: 700 0.95rem/1 var(--text);
+}
+
+.tongues a:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.tongues [aria-current] { background: var(--sand); color: var(--pine); }
+.tongues .full { display: none; }
+
+.menu-button {
+    display: none;
+    margin-inline-start: auto;
+    padding: 0.55rem 1rem;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.colophon { background: var(--pine); color: var(--paper); }
+
+.colophon-body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem 4rem;
+    align-items: end;
+    padding-block: 3.5rem 2rem;
+}
+
+.colophon-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    align-items: baseline;
+    font: 800 clamp(2.4rem, 7vw, 5.5rem)/1.2 'Alegreya', 'Noto Kufi Arabic Variable', serif;
+    color: #26463f;
+}
+
+.colophon-names [lang='ckb'] { font-size: 0.72em; }
+
+.colophon nav {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 0.3rem 2.5rem;
+}
+
+.colophon nav a:hover { color: var(--sand); }
+
+.colophon-small {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block-start: 1.2rem;
+    border-block-start: 1px solid rgb(243 238 227 / 0.18);
+    font-size: 0.95rem;
+    color: #b8c3bd;
+}
+
+@media (max-width: 68rem) {
+    .menu-button { display: block; }
+
+    .menu {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: none;
+        padding: 0.5rem var(--gutter) 2rem;
+        background: var(--pine);
+        color: var(--paper);
+    }
+
+    .menu.open { display: block; }
+    .page-home .masthead:has(.menu.open) { background: var(--pine); color: var(--paper); }
+    .menu nav { display: block; }
+
+    .menu nav a {
+        display: block;
+        padding-block: 0.6rem;
+        font: 800 1.9rem/1.2 var(--display);
+        background: none;
+    }
+
+    .menu nav a[aria-current] { color: var(--sand); }
+    .tongues { flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1.2rem; }
+    .tongues a { height: auto; padding: 0.7rem 0.9rem; box-shadow: inset 0 0 0 1px rgb(243 238 227 / 0.35); }
+    .tongues .short { display: none; }
+    .tongues .full { display: block; }
+}
+
+@media (max-width: 44rem) {
+    .colophon-body { grid-template-columns: 1fr; }
+    .colophon nav { grid-template-columns: 1fr 1fr; }
+}

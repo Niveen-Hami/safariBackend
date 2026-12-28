@@ -1,0 +1,151 @@
+.panorama {
+    --on-sky: var(--ink);
+    --sky-top: #a9cbd0;
+    --sky-low: #f2e6c8;
+    --far: #93a9a8;
+    --far-shade: #768f90;
+    --snow: #fbf8ef;
+    --mid: #527a72;
+    --mid-shade: #41655f;
+    --near: #2a5a53;
+    --hill: #17403a;
+    --wall: #c9a06a;
+    --window: #6d4a2a;
+    --water: #8fc0c0;
+    --orb: #fff3cf;
+
+    position: relative;
+    display: grid;
+    min-height: clamp(43rem, 100svh, 58rem);
+    overflow: hidden;
+    color: var(--on-sky);
+    background: linear-gradient(var(--sky-top), var(--sky-low) 72%);
+}
+
+body:has(.sky-night, .sky-dusk) { --on-sky: var(--paper); }
+
+.sky-dawn {
+    --sky-top: #b7c9cd; --sky-low: #f3bf8d;
+    --far: #a4988f; --far-shade: #857c79; --snow: #fbe3cb;
+    --mid: #5f726b; --mid-shade: #4b5e59; --near: #30514b; --hill: #17342f;
+    --water: #e2b48c; --orb: #fbe2ad;
+}
+
+.sky-dusk {
+    --on-sky: var(--paper);
+    --sky-top: #1f3352; --sky-low: #dc8a50;
+    --far: #6b5a68; --far-shade: #514657; --snow: #f0c3a2;
+    --mid: #3c4650; --mid-shade: #2f3842; --near: #1e3437; --hill: #0f2624;
+    --wall: #a87444; --window: #ffd77a; --water: #b77d5d; --orb: #f7b45c;
+}
+
+.sky-night {
+    --on-sky: var(--paper);
+    --sky-top: #06131c; --sky-low: #1d4148;
+    --far: #2c454c; --far-shade: #21373e; --snow: #a9bcbf;
+    --mid: #1b3437; --mid-shade: #152a2d; --near: #10272a; --hill: #0a1b1c;
+    --wall: #6f5637; --window: #ffd77a; --water: #35575d; --orb: #f1ead2;
+}
+
+.ridges {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 60%;
+}
+
+[dir='rtl'] .ridges { transform: scaleX(-1); }
+.ridges path { transition: fill 1.6s; }
+.r-far { fill: var(--far); }
+.r-far-shade { fill: var(--far-shade); }
+.r-snow { fill: var(--snow); }
+.r-mid { fill: var(--mid); }
+.r-mid-shade { fill: var(--mid-shade); }
+.r-near { fill: var(--near); }
+.r-hill, .r-mound { fill: var(--hill); }
+.r-wall { fill: var(--wall); }
+.r-window { fill: var(--window); }
+.r-water { fill: var(--water); }
+.r-glint { fill: none; stroke: var(--snow); stroke-width: 1.5; opacity: 0.6; }
+.r-road { fill: none; stroke: var(--sand); stroke-width: 3; stroke-dasharray: 11 8; stroke-linecap: round; }
+
+.sky, .stars, .orb { position: absolute; }
+.sky { inset: 0; }
+
+.stars {
+    inset: 0 0 40%;
+    opacity: 0;
+    transition: opacity 2s;
+    background: url('../images/stars.svg');
+}
+
+.sky-night .stars { opacity: 0.85; }
+
+/* --arc runs 0..1 from rise to set, written by panorama.js */
+.orb {
+    --arc: 0.72;
+    left: calc(6% + var(--arc) * 86%);
+    top: calc(62% - sin(var(--arc) * 180deg) * 19%);
+    width: clamp(3rem, 5.5vw, 5.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--orb);
+}
+
+.sky-night .orb { box-shadow: inset -0.9rem 0.3rem 0 #c9c3ae; }
+
+.panorama-banner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.panorama:has(.panorama-banner) { --on-sky: var(--paper); }
+body:has(.panorama-banner) { --on-sky: var(--paper); }
+.panorama:has(.panorama-banner)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(6 19 28 / 0.75), rgb(6 19 28 / 0.15) 80%); }
+
+.panorama-text {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
+    gap: 1.5rem 4rem;
+    align-items: start;
+    align-self: start;
+    padding-block: clamp(6.5rem, 15vh, 9.5rem) 0;
+}
+
+.panorama h1 { font-size: clamp(2.9rem, 7.4vw, 6.9rem); }
+:lang(ar) .panorama h1, :lang(ckb) .panorama h1 { font-size: clamp(2.1rem, 5vw, 4.5rem); }
+
+.panorama-side { padding-block-start: 0.6rem; }
+.panorama-side > p:first-child { max-width: 27rem; font-size: 1.15em; line-height: 1.45; }
+:lang(ar) .panorama-side > p:first-child, :lang(ckb) .panorama-side > p:first-child { line-height: 1.8; }
+
+.panorama-go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-block-start: 1.4rem;
+}
+
+.panorama-clock {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: 1.1rem;
+    inset-inline-start: var(--edge);
+    color: var(--paper);
+    font-size: 1rem;
+}
+
+@media (max-width: 52rem) {
+    .panorama { min-height: 46rem; }
+    .panorama-text { grid-template-columns: 1fr; padding-block-start: 6rem; }
+    .ridges { height: 46%; }
+    .stars { inset-block-end: 50%; }
+    .orb { top: calc(66% - sin(var(--arc) * 180deg) * 9%); }
+    .r-road { display: none; }
+}
