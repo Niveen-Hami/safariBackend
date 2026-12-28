@@ -2,9 +2,13 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Models\Business;
+use App\Models\BusinessRequest;
 use App\Models\Destination;
 use App\Models\Experience;
 use App\Models\Governorate;
+use App\Models\Report;
+use App\Models\Review;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -30,10 +34,15 @@ class AccessTest extends TestCase
         $destination = Destination::factory()->create();
         $experience = Experience::factory()->create();
         $governorate = Governorate::factory()->create();
+        $business = Business::factory()->create();
+        BusinessRequest::factory()->create();
+        Review::factory()->for($business, 'subject')->create();
+        Report::factory()->for($business, 'subject')->create();
         $this->actingAs(User::factory()->admin()->create());
 
         $screens = ['', '/destinations', '/destinations/create', "/destinations/$destination->id/edit", '/notices', '/experiences',
             '/experiences/create', "/experiences/$experience->id/edit", '/governorates', "/governorates/$governorate->id/edit",
+            '/businesses', '/businesses/create', "/businesses/$business->id/edit", '/business-types', '/business-requests', '/reviews', '/contributions', '/reports',
             '/categories', '/amenities', '/contact-messages', '/site-texts', '/profile'];
 
         foreach (['en' => 'ltr', 'ar' => 'rtl'] as $locale => $direction) {
