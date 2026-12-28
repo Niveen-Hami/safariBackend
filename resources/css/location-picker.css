@@ -1,4 +1,0 @@
-.picker-map { height: 24rem; z-index: 0; border-radius: 0.5rem; }
-.picker-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 0.75rem; font-size: 0.875rem; }
-.picker-error { margin-top: 0.5rem; font-size: 0.875rem; color: #a63a26; }
-.picker-pin { width: 22px; height: 22px; background: #a63a26; border: 3px solid #fff; transform: rotate(45deg); box-shadow: 0 1px 5px rgb(0 0 0 / 0.5); }

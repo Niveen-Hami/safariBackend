@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Destination;
 use App\Models\Experience;
 use App\Models\Governorate;
+use App\Support\Homepage;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
@@ -18,8 +19,10 @@ class HomeController extends Controller
                 ->withCount(['destinations' => fn ($query) => $query->published()])
                 ->get(),
             'places' => $places,
-            'picks' => $places->where('on_homepage', true)->take(6)->values(),
+            'picks' => Homepage::picks($places),
             'experiences' => Experience::published()->with('media')->orderBy('sort')->limit(4)->get(),
+            'sections' => Homepage::visibleSections(),
+            'hero' => Homepage::hero(),
             'month' => now('Asia/Baghdad')->month,
         ]);
     }

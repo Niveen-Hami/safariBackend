@@ -1,0 +1,14 @@
+.picker-map { height: 24rem; z-index: 0; border-radius: 0.5rem; }
+.picker-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 0.75rem; font-size: 0.875rem; }
+.picker-error { margin-top: 0.5rem; font-size: 0.875rem; color: #a63a26; }
+.picker-pin { width: 22px; height: 22px; background: #a63a26; border: 3px solid #fff; transform: rotate(45deg); box-shadow: 0 1px 5px rgb(0 0 0 / 0.5); }
+
+.palette { border-radius: 0.5rem; overflow: hidden; border: 1px solid rgb(128 128 128 / 0.35); font-size: 0.95rem; }
+.palette-bar { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding: 0.75rem 1.2rem; }
+.palette-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.2rem; padding: 1.4rem 1.2rem; }
+.palette-title { display: block; margin-bottom: 0.4rem; font-size: 1.3rem; line-height: 1.3; }
+.palette-button { display: inline-block; margin-top: 0.8rem; padding: 0.5rem 1rem; font-weight: 700; }
+.palette-box { display: flex; gap: 0.8rem; align-items: center; justify-content: center; min-height: 5rem; padding: 1rem; }
+.palette-govs { display: flex; flex-wrap: wrap; }
+.palette-govs span { flex: 1 1 7rem; padding: 0.6rem; text-align: center; }
+.palette-warning { margin-top: 0.8rem; padding: 0.7rem 1rem; border-radius: 0.5rem; background: #fdf0cf; color: #5b3d00; font-size: 0.9rem; }

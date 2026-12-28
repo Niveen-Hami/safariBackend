@@ -11,7 +11,7 @@
 .province:nth-of-type(even) .province-body { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 .province h2 { margin-block: 0.2rem 0.8rem; font-size: clamp(2.8rem, 7vw, 5.6rem); color: var(--gov); }
 :lang(ar) .province h2, :lang(ckb) .province h2 { font-size: clamp(2.1rem, 5vw, 3.8rem); }
-.province .gov-also { font-size: 1.25rem; color: var(--stone); }
+.province .gov-also { font-size: 1.25rem; color: var(--soft); }
 .province-summary { display: block; max-width: 26rem; margin-block-end: 1.3rem; font-size: 1.2em; line-height: 1.5; }
 .province .gov-count { margin-inline-start: 1.2rem; }
 
@@ -21,26 +21,25 @@
 .journeys article:nth-child(even) a { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
 .journeys article:nth-child(even) .photo { order: 2; }
 .journeys h2 { margin-block-end: 0.8rem; }
-.journeys a:hover h2 { color: var(--madder); }
-.journey-meta { margin-block: 0.8rem 0.5rem; color: var(--stone); }
+.journeys a:hover h2 { color: var(--button); }
+.journey-meta { margin-block: 0.8rem 0.5rem; color: var(--soft); }
 
 .about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem 5rem; padding-block: 1rem 3rem; }
 .about-weave { align-self: start; }
-.about-weave .kilim { height: 68px; }
 
 .letter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem 6rem; padding-block: clamp(3rem, 7vw, 6rem); }
 .letter h1 { font-size: clamp(3rem, 7vw, 5.6rem); }
 :lang(ar) .letter h1, :lang(ckb) .letter h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
 .letter header p { max-width: 26rem; margin-block: 1.2rem 2rem; font-size: 1.2em; line-height: 1.5; }
 .letter address { display: grid; justify-items: start; gap: 0.3rem; }
-.letter address a:hover { color: var(--madder); }
-.letter-paper { padding: clamp(1.5rem, 3vw, 2.8rem); background: var(--paper); scroll-margin-top: 1rem; }
+.letter address a:hover { color: var(--button); }
+.letter-paper { padding: clamp(1.5rem, 3vw, 2.8rem); background: var(--panel); scroll-margin-top: 1rem; }
 .letter-paper label { display: block; margin-block-start: 1.3rem; }
 .letter-paper label:first-of-type { margin-block-start: 0; }
 .letter-paper .button { margin-block-start: 1.6rem; }
 .letter-paper textarea { resize: vertical; }
-.letter-paper [aria-invalid] { border-block-end-color: var(--madder); }
-.field-error { color: var(--madder); font-weight: 700; }
+.letter-paper [aria-invalid] { border-block-end-color: var(--button); }
+.field-error { color: var(--button); font-weight: 700; }
 .letter-sent { font-size: 1.35em; line-height: 1.5; }
 .trap { position: absolute; left: -200vw; }
 

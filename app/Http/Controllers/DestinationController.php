@@ -22,7 +22,6 @@ class DestinationController extends Controller
         return view('destinations.index', [
             'filters' => $filters,
             'destinations' => $filters->apply(Destination::visible()->forCards())
-                ->orderByDesc('on_homepage')
                 ->orderBy('id')
                 ->paginate(12)
                 ->withQueryString(),

@@ -46,7 +46,6 @@ class Destination extends Model
             'family_friendly' => 'boolean',
             'child_friendly' => 'boolean',
             'car_accessible' => 'boolean',
-            'on_homepage' => 'boolean',
             'road_type' => RoadType::class,
             'status' => PublishStatus::class,
             'published_at' => 'datetime',

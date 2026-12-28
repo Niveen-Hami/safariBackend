@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->profile()
-            ->brandName('Safari Kurdistan')
+            ->brandName(fn () => site_text('site.name'))
             ->favicon(asset('favicon.svg'))
             ->colors(['primary' => Color::hex('#176b64'), 'danger' => Color::hex('#a63a26')])
             ->navigationGroups([
@@ -51,7 +51,7 @@ class AdminPanelProvider extends PanelProvider
             ))
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn () => Blade::render("@vite('resources/js/location-picker.js')"),
+                fn () => Blade::render("@vite('resources/js/admin.js')"),
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

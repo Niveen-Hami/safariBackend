@@ -143,16 +143,16 @@ class EditingTest extends TestCase
     public function test_site_texts_are_saved_and_cleared(): void
     {
         Livewire::test(EditSiteTexts::class)
-            ->fillForm(['texts' => ['home_title' => ['en' => 'Up we go', 'ar' => 'هيا نصعد']]])
+            ->fillForm(['texts' => ['about_title' => ['en' => 'Up we go', 'ar' => 'هيا نصعد']]])
             ->call('save')
             ->assertHasNoFormErrors();
 
-        $this->get('/ar')->assertSee('هيا نصعد');
+        $this->get('/ar/about')->assertSee('هيا نصعد');
         $this->assertDatabaseCount('site_texts', 1);
 
         Livewire::test(EditSiteTexts::class)
-            ->assertSet('data.texts.home_title.en', 'Up we go')
-            ->fillForm(['texts' => ['home_title' => ['en' => null, 'ar' => null]]])
+            ->assertSet('data.texts.about_title.en', 'Up we go')
+            ->fillForm(['texts' => ['about_title' => ['en' => null, 'ar' => null]]])
             ->call('save');
 
         $this->assertNull(SiteText::first());

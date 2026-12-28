@@ -18,13 +18,9 @@ return [
         'day' => 'ronahî xweş e', 'dusk' => 'roj diçe ava',
     ],
     'home' => [
-        'to_map' => 'Nexşeyê veke', 'to_list' => 'an jî li lîsteyê binêre',
-        'pick_title' => 'Tu ber bi ku ve diçî?', 'pick_text' => 'Parêzgehekê hilbijêre, nexşeya wê vedibe.',
         'map_note' => 'Bi destan hatiye xêzkirin da ku alî xuya bibe, ne sînor.',
         'places' => '{0} Hîn cih tune ne|{1} :count cih|[2,*] :count cih',
-        'season_title' => 'Cihên xweş ji bo :month', 'season_empty' => 'Ji bo vê mehê hîn cih nehatine nîşankirin.',
-        'picks_title' => 'Cihên ku em her tim lê vedigerin', 'picks_all' => 'Hemû cih',
-        'ways_title' => 'Rojekê çawa derbas bikî', 'ways_all' => 'Hemû serpêhatî',
+        'season_empty' => 'Ji bo vê mehê hîn cih nehatine nîşankirin.',
     ],
     'filters' => [
         'title' => 'Parzûn', 'search' => 'Li gorî navî bigere', 'type' => 'Cureyê cihî', 'suits' => 'Guncaw e ji bo', 'governorate' => 'Parêzgeh',
@@ -65,6 +61,6 @@ return [
             'message' => 'Ji kerema xwe peyameke bi kêmanî 10 tîpan binivîse.', 'long' => 'Ev pir dirêj e.',
         ],
     ],
-    'footer' => ['explore' => 'Bigere', 'site' => 'Safari Kurdistan', 'made' => 'Daneyên nexşeyê © beşdarên OpenStreetMap'],
+    'footer' => ['explore' => 'Bigere', 'made' => 'Daneyên nexşeyê © beşdarên OpenStreetMap'],
     'errors' => ['404_title' => 'Rê li vir diqede', '404_text' => 'Rûpela ku tu lê digerî hatiye guhastin an qet tunebû.', 'home' => 'Vegere destpêkê'],
 ];

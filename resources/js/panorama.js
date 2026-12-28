@@ -41,7 +41,7 @@ const scene = document.querySelector('[data-panorama]');
 
 if (scene) {
     const clock = scene.querySelector('[data-clock]');
-    const phases = JSON.parse(clock.dataset.phases);
+    const phases = clock && JSON.parse(clock.dataset.phases);
     const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Baghdad' });
 
     const paint = () => {
@@ -49,9 +49,9 @@ if (scene) {
         const position = sun(now);
         const name = phase(position);
 
-        for (const key of Object.keys(phases)) scene.classList.toggle(`sky-${key}`, key === name);
+        for (const key of ['night', 'dawn', 'day', 'dusk']) scene.classList.toggle(`sky-${key}`, key === name);
         scene.querySelector('.orb').style.setProperty('--arc', arc(position, name === 'night').toFixed(3));
-        clock.textContent = clock.textContent.trim().replace(/\d\d:\d\d.*$/, `${time.format(now)}, ${phases[name]}`);
+        if (clock) clock.textContent = clock.textContent.trim().replace(/\d\d:\d\d.*$/, `${time.format(now)}, ${phases[name]}`);
     };
 
     paint();

@@ -18,13 +18,9 @@ return [
         'day' => 'the light is good', 'dusk' => 'the sun is going down',
     ],
     'home' => [
-        'to_map' => 'Open the map', 'to_list' => 'or read through the list',
-        'pick_title' => 'Where are you heading?', 'pick_text' => 'Choose a governorate and its map opens.',
         'map_note' => 'Drawn by hand to show direction, not borders.',
         'places' => '{0} No places yet|{1} :count place|[2,*] :count places',
-        'season_title' => 'Good to visit in :month', 'season_empty' => 'Nothing is marked for this month yet.',
-        'picks_title' => 'Places we keep going back to', 'picks_all' => 'All destinations',
-        'ways_title' => 'Ways to spend a day', 'ways_all' => 'All experiences',
+        'season_empty' => 'Nothing is marked for this month yet.',
     ],
     'filters' => [
         'title' => 'Filter', 'search' => 'Search by name', 'type' => 'Type of place', 'suits' => 'Good for', 'governorate' => 'Governorate',
@@ -65,6 +61,6 @@ return [
             'message' => 'Please write a message of at least 10 characters.', 'long' => 'This is too long.',
         ],
     ],
-    'footer' => ['explore' => 'Explore', 'site' => 'Safari Kurdistan', 'made' => 'Map data © OpenStreetMap contributors'],
+    'footer' => ['explore' => 'Explore', 'made' => 'Map data © OpenStreetMap contributors'],
     'errors' => ['404_title' => 'This path ends here', '404_text' => 'The page you are looking for has moved or never existed.', 'home' => 'Back to the start'],
 ];

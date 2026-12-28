@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Destination;
 use App\Models\Experience;
 use App\Models\Governorate;
+use App\Models\Setting;
 use App\Support\PhotoStore;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
@@ -41,6 +42,8 @@ class DemoContentSeeder extends Seeder
         foreach ($data['destinations'] as $row) {
             $this->destination($row);
         }
+
+        Setting::write('picks', collect($data['home'])->map(fn (string $slug) => Destination::firstWhere('slug', $slug)->id)->all());
 
         foreach ($data['experiences'] as $i => $row) {
             $experience = Experience::create([
@@ -81,7 +84,6 @@ class DemoContentSeeder extends Seeder
             'family_friendly' => $row['family'],
             'child_friendly' => $row['child'],
             'car_accessible' => $row['car'],
-            'on_homepage' => $row['home'],
             'translation_status' => ['en' => 'reviewed'],
             'status' => 'published',
         ]);

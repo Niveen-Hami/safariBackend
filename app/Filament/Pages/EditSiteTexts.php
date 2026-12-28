@@ -2,13 +2,9 @@
 
 namespace App\Filament\Pages;
 
-use App\Filament\Forms\Translations;
-use App\Models\SiteText;
-use App\Support\PhotoStore;
+use App\Filament\Pages\Concerns\EditsSiteTexts;
 use BackedEnum;
 use Filament\Actions\Action;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
@@ -17,19 +13,23 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use Illuminate\Support\Facades\Lang;
-use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
  * @property-read Schema $form
  */
 class EditSiteTexts extends Page
 {
-    private const BANNER = 'home.banner';
+    use EditsSiteTexts;
+
+    // The homepage has its own screen, see Appearance.
+    private const KEYS = [
+        'about.title', 'about.intro', 'about.body', 'app.title', 'app.text',
+        'contact.address', 'contact.phone', 'contact.email',
+    ];
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPencilSquare;
 
-    protected static ?int $navigationSort = 1;
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $slug = 'site-texts';
 
@@ -53,47 +53,15 @@ class EditSiteTexts extends Page
 
     public function mount(): void
     {
-        $saved = SiteText::all()->toBase()->keyBy('key');
-        $texts = [];
-
-        foreach ($saved->except(self::BANNER) as $key => $text) {
-            foreach ($text->getTranslations('value') as $locale => $value) {
-                $texts[self::field($key)][$locale] = $value;
-            }
-        }
-
-        $this->form->fill([
-            'texts' => $texts,
-            'banner' => $saved->get(self::BANNER)?->getTranslation('value', 'en'),
-        ]);
+        $this->form->fill(['texts' => self::savedTexts(self::KEYS)]);
     }
 
     public function form(Schema $schema): Schema
     {
         return $schema->statePath('data')->components([
-            Section::make(__('admin.sections.texts'))
+            Section::make()
                 ->description(__('admin.help.site_texts'))
-                ->schema([
-                    Translations::tabs(fn (string $locale) => array_map(
-                        fn (string $key) => Textarea::make('texts.'.self::field($key).'.'.$locale)
-                            ->label(__('admin.site_texts.'.self::field($key)))
-                            ->placeholder(Lang::get('content', locale: $locale)[$key] ?? Lang::get('content', locale: 'en')[$key])
-                            ->autosize()
-                            ->rows(2)
-                            ->extraInputAttributes(Translations::direction($locale)),
-                        self::keys(),
-                    )),
-                ]),
-            Section::make(__('admin.sections.banner'))
-                ->description(__('admin.help.banner'))
-                ->schema([
-                    FileUpload::make('banner')
-                        ->hiddenLabel()
-                        ->disk('public')
-                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                        ->maxSize(12288)
-                        ->saveUploadedFileUsing(fn (TemporaryUploadedFile $file) => PhotoStore::put($file->getRealPath(), 'banner')),
-                ]),
+                ->schema([self::textFields(self::KEYS)]),
         ]);
     }
 
@@ -111,45 +79,8 @@ class EditSiteTexts extends Page
 
     public function save(): void
     {
-        $state = $this->form->getState();
-
-        foreach (self::keys() as $key) {
-            $this->store($key, array_filter($state['texts'][self::field($key)] ?? [], filled(...)));
-        }
-
-        $previous = SiteText::firstWhere('key', self::BANNER)?->getTranslation('value', 'en');
-        $this->store(self::BANNER, array_filter(['en' => $state['banner'] ?? null]));
-
-        if ($previous && $previous !== ($state['banner'] ?? null)) {
-            PhotoStore::delete($previous);
-        }
+        self::storeTexts(self::KEYS, $this->form->getState()['texts'] ?? []);
 
         Notification::make()->title(__('admin.messages.saved'))->success()->send();
-    }
-
-    /** @param  array<string, string>  $values */
-    private function store(string $key, array $values): void
-    {
-        $text = SiteText::firstOrNew(['key' => $key]);
-
-        if ($values === []) {
-            $text->exists && $text->delete();
-
-            return;
-        }
-
-        $text->replaceTranslations('value', $values)->save();
-    }
-
-    /** @return list<string> */
-    private static function keys(): array
-    {
-        return array_keys(Lang::get('content', locale: 'en'));
-    }
-
-    /** Livewire reads a dot as nesting. */
-    private static function field(string $key): string
-    {
-        return str_replace('.', '_', $key);
     }
 }

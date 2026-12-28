@@ -4,8 +4,8 @@ import '../css/leaflet.css';
 import { kilometres, locate, round } from './geo';
 
 const PIN = `<svg viewBox="0 0 30 42" aria-hidden="true">
-    <path class="pin-body" fill="#a63a26" stroke="#fff" stroke-width="1.5" d="M15 1 29 15 15 41 1 15z"/>
-    <path class="pin-eye" fill="#f3eee3" d="m15 9 6 6-6 6-6-6z"/><path fill="#a63a26" d="m15 12.5 2.5 2.5-2.5 2.5-2.5-2.5z"/>
+    <path class="pin-body" stroke="#fff" stroke-width="1.5" d="M15 1 29 15 15 41 1 15z"/>
+    <path class="pin-eye" d="m15 9 6 6-6 6-6-6z"/><path class="pin-dot" d="m15 12.5 2.5 2.5-2.5 2.5-2.5-2.5z"/>
 </svg>`;
 
 function createMap(element, options = {}) {
@@ -84,7 +84,7 @@ document.querySelectorAll('[data-mini-map]').forEach((box) => {
     });
 
     if ('route' in box.dataset && points.length > 1) {
-        L.polyline(points, { color: '#a63a26', weight: 3, dashArray: '10 8' }).addTo(map);
+        L.polyline(points, { color: getComputedStyle(document.documentElement).getPropertyValue('--button'), weight: 3, dashArray: '10 8' }).addTo(map);
     }
 
     if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [50, 50] });

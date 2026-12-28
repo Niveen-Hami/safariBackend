@@ -59,6 +59,8 @@ class PhotoStore
         }
 
         imagepalettetotruecolor($image);
+        imagealphablending($image, false);
+        imagesavealpha($image, true);
 
         ob_start();
         imagewebp($image, null, $quality);

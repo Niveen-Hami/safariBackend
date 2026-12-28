@@ -11,7 +11,6 @@ use App\Models\Governorate;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
@@ -54,7 +53,6 @@ class DestinationForm
                         ->alphaDash('ascii')->maxLength(120)
                         ->unique(ignoreRecord: true)
                         ->required(),
-                    Toggle::make('on_homepage')->label(__('admin.fields.on_homepage')),
                 ]),
             ]),
         ]);

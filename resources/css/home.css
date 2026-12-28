@@ -24,31 +24,31 @@
 .heading-to-list li a.paired { color: var(--gov); padding-inline-start: 0.8rem; }
 
 .gov-name { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.15; }
-.gov-count { font-size: 1rem; color: var(--stone); }
-.heading-to-list .gov-also { grid-column: 1 / -1; font-size: 1.05rem; color: var(--stone); }
+.gov-count { font-size: 1rem; color: var(--soft); }
+.heading-to-list .gov-also { grid-column: 1 / -1; font-size: 1.05rem; color: var(--soft); }
 
 .region { width: 100%; height: auto; overflow: visible; }
-.region-shape { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill 0.3s; }
+.region-shape { fill: var(--panel); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill 0.3s; }
 
 .region text {
     font: 800 27px/1 var(--display);
     fill: var(--ink);
     paint-order: stroke;
-    stroke: var(--paper);
+    stroke: var(--panel);
     stroke-width: 5px;
     stroke-linejoin: round;
     transition: fill 0.3s, stroke 0.3s;
 }
 
-.region [data-gov='halabja'] text { font-size: 22px; stroke: var(--chalk); }
+.region [data-gov='halabja'] text { font-size: 22px; stroke: var(--page); }
 .region-part:hover .region-shape,
 .region-part:focus-visible .region-shape,
 .region-part.paired .region-shape { fill: var(--gov); }
-.region-part:is(:hover, .paired, :focus-visible):not([data-gov='halabja']) text { fill: #fff; stroke: var(--gov); }
-.region-dot { fill: var(--madder); stroke: #fff; stroke-width: 1.5; pointer-events: none; }
-.heading-to-map figcaption { margin-block-start: 0.5rem; font-size: 0.95rem; color: var(--stone); }
+.region-part:is(:hover, .paired, :focus-visible):not([data-gov='halabja']) text { fill: var(--on-gov); stroke: var(--gov); }
+.region-dot { fill: var(--button); stroke: #fff; stroke-width: 1.5; pointer-events: none; }
+.heading-to-map figcaption { margin-block-start: 0.5rem; font-size: 0.95rem; color: var(--soft); }
 
-.now { background: var(--indigo); color: var(--paper); padding-block: clamp(3rem, 6vw, 5rem); }
+.now { background: var(--section); color: var(--on-section); padding-block: clamp(3rem, 6vw, 5rem); }
 
 .months { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-block: 1.2rem 2.2rem; }
 .months button { padding-block: 0.25rem; opacity: 0.72; }
@@ -56,7 +56,7 @@
 
 .months [aria-pressed='true'] {
     opacity: 1;
-    color: var(--sand);
+    color: var(--accent);
     font-weight: 700;
     background: linear-gradient(90deg, currentColor 62%, transparent 0) 0 100% / var(--stitch) 2px repeat-x;
 }
@@ -68,7 +68,7 @@
     padding: 0 var(--gutter) 0.8rem;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scrollbar-color: rgb(243 238 227 / 0.4) transparent;
+    scrollbar-color: color-mix(in srgb, currentColor 40%, transparent) transparent;
 }
 
 .now-list li { flex: 0 0 11.5rem; scroll-snap-align: start; scroll-margin-inline: var(--gutter); }
@@ -76,30 +76,37 @@
 .now-list .photo { height: 15rem; margin-block-end: 0.7rem; }
 .now-list strong, .now-list span:not(.photo) { display: block; line-height: 1.35; }
 .now-list span:not(.photo) { font-size: 1rem; opacity: 0.8; }
-.now-list a:hover strong { color: var(--sand); }
+.now-list a:hover strong { color: var(--accent); }
 
 .picks {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
-    gap: 3.5rem 2rem;
-    padding-block: clamp(4rem, 9vw, 8rem);
+    gap: 1.6rem 1.25rem;
+    padding-block: clamp(3.5rem, 7vw, 6rem);
 }
 
-.picks header { grid-column: 8 / -1; align-self: end; }
-.picks header p { margin-block-start: 1rem; }
-.pick-1 { grid-column: 1 / 7; grid-row: 1 / 3; }
-.pick-1 .place-photo { aspect-ratio: 4 / 5; }
-.pick-2 { grid-column: 8 / 12; }
-.pick-2 .place-photo { aspect-ratio: 1; }
-.pick-3 { grid-column: 1 / 5; }
-.pick-3 .place-photo { aspect-ratio: 4 / 5; }
-.pick-4 { grid-column: 5 / 9; margin-block-start: 5rem; }
-.pick-5 { grid-column: 9 / -1; }
-.pick-5 .place-photo { aspect-ratio: 3 / 4; }
-.pick-6 { grid-column: 3 / 9; }
-.picks-all { grid-column: 9 / -1; align-self: end; justify-self: start; }
+.picks header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.6rem 2rem; }
+.picks header p { flex-basis: 100%; max-width: 46rem; margin: 0; }
 
-.ways { background: var(--paper); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.picks .place { grid-column: span 4; }
+.picks .place a { display: flex; flex-direction: column; height: 100%; }
+.picks .place-photo { flex: none; aspect-ratio: auto; height: clamp(12rem, 18vw, 16rem); margin-block-end: 0.7rem; }
+.picks .place-name { font-size: 1.45rem; }
+.picks .place-meta { margin-block: 0.15rem 0; }
+.picks .place-summary { display: none; }
+.picks .photo { position: absolute; inset: 0; }
+
+/* one large, two stacked beside it, then a row of three */
+.picks .pick-1 { grid-column: 1 / 8; grid-row: 2 / 4; }
+.picks .pick-1 .place-photo { flex: 1 0 auto; }
+.picks .pick-1 .place-name { font-size: 2.1rem; }
+.picks .pick-1 .place-summary { display: block; }
+.picks .pick-2, .picks .pick-3 { grid-column: 8 / -1; }
+
+:lang(ar) .picks .place-name, :lang(ckb) .picks .place-name { font-size: 1.2rem; }
+:lang(ar) .picks .pick-1 .place-name, :lang(ckb) .picks .pick-1 .place-name { font-size: 1.65rem; }
+
+.ways { background: var(--panel); padding-block: clamp(3.5rem, 7vw, 6rem); }
 .ways ol { margin-block: 2rem 2.5rem; }
 
 .ways li a {
@@ -114,10 +121,10 @@
 
 .way-title { font-size: clamp(1.5rem, 2.7vw, 2.3rem); line-height: 1.1; }
 :lang(ar) .way-title, :lang(ckb) .way-title { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.5; }
-.way-time { color: var(--stone); white-space: nowrap; }
+.way-time { color: var(--soft); white-space: nowrap; }
 .ways .photo { height: 5.2rem; transition: height 0.45s; }
 .ways li a:hover .photo { height: 8.5rem; }
-.ways li a:hover .way-title { color: var(--madder); }
+.ways li a:hover .way-title { color: var(--button); }
 
 .soon {
     display: grid;
@@ -140,12 +147,11 @@
 }
 
 @media (max-width: 44rem) {
-    .picks { gap: 2.5rem 1rem; }
-    .picks header { grid-column: 1 / -1; }
-    .picks .place { grid-column: 1 / -1; grid-row: auto; margin: 0; }
-    .picks .pick-2 { grid-column: 4 / -1; }
-    .picks .pick-3 { grid-column: 1 / 10; }
-    .picks .pick-5 { grid-column: 3 / -1; }
-    .picks-all { grid-column: 1 / -1; }
+    .picks { gap: 1.4rem 0.9rem; }
+    .picks .place, .picks .pick-2, .picks .pick-3 { grid-column: span 6; grid-row: auto; }
+    .picks .pick-1, .picks .pick-6 { grid-column: 1 / -1; grid-row: auto; }
+    .picks .pick-1 .place-photo { height: 17rem; }
+    .picks .place-photo { height: 11rem; }
+    .picks .place-name { font-size: 1.2rem; }
     .soon { grid-template-columns: 1fr; }
 }

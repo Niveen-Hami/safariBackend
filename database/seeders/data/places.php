@@ -50,7 +50,7 @@ return [
 
     'destinations' => [
         [
-            'slug' => 'erbil-citadel', 'governorate' => 'erbil', 'categories' => ['historical', 'viewpoint'], 'home' => true,
+            'slug' => 'erbil-citadel', 'governorate' => 'erbil', 'categories' => ['historical', 'viewpoint'],
             'latitude' => 36.1912, 'longitude' => 44.0094, 'elevation' => 430, 'entry_fee' => 0, 'visit_minutes' => 120,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [1, 2, 3, 4, 5, 10, 11, 12],
             'amenities' => ['parking', 'restaurant', 'toilets', 'prayer'], 'photos' => ['erbil-citadel-night', 'erbil-citadel-square'],
@@ -65,7 +65,7 @@ return [
             'notes' => $t('There is little shade inside in summer. Go early or late.', 'الظل قليل في الداخل صيفًا. اذهب مبكرًا أو قرب المساء.', 'لە هاویندا سێبەر کەمە. زوو یان درەنگ بڕۆ.', 'Havînê li hundir sî kêm e. Zû an dereng here.'),
         ],
         [
-            'slug' => 'gali-ali-beg', 'governorate' => 'erbil', 'categories' => ['waterfall', 'nature'], 'home' => true,
+            'slug' => 'gali-ali-beg', 'governorate' => 'erbil', 'categories' => ['waterfall', 'nature'],
             'latitude' => 36.6330, 'longitude' => 44.4460, 'visit_minutes' => 90,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [4, 5, 6, 9],
             'amenities' => ['parking', 'restaurant', 'toilets'], 'photos' => ['gali-ali-beg'],
@@ -80,7 +80,7 @@ return [
             'notes' => $t('Weekends in spring are crowded. The rocks near the water are slippery.', 'عطلات الربيع مزدحمة. الصخور قرب الماء زلقة.', 'کۆتایی هەفتەکانی بەهار قەرەباڵغن. بەردەکانی نزیک ئاو خلیسکن.', 'Dawiya hefteyên biharê qelebalix in. Kevirên li ber avê şemitok in.'),
         ],
         [
-            'slug' => 'rawanduz-canyon', 'governorate' => 'erbil', 'categories' => ['mountain', 'viewpoint', 'nature'], 'home' => true,
+            'slug' => 'rawanduz-canyon', 'governorate' => 'erbil', 'categories' => ['mountain', 'viewpoint', 'nature'],
             'latitude' => 36.6120, 'longitude' => 44.5240, 'visit_minutes' => 180,
             'road_type' => 'paved', 'family' => true, 'child' => null, 'car' => true, 'months' => [4, 5, 6, 9, 10],
             'amenities' => ['parking', 'restaurant', 'lodging'], 'photos' => ['rawanduz'],
@@ -95,7 +95,7 @@ return [
             'notes' => $t('Not every edge has a railing. Keep children close.', 'ليست كل الحواف محمية بسياج. أبقِ الأطفال قربك.', 'هەموو لێوارێک پەرژینی نییە. منداڵەکان لە نزیک خۆت ڕابگرە.', 'Li her lêvê parêz tune ye. Zarokan nêzîkî xwe bigire.'),
         ],
         [
-            'slug' => 'felaw-lake', 'governorate' => 'erbil', 'categories' => ['lake', 'mountain', 'camping'], 'home' => true,
+            'slug' => 'felaw-lake', 'governorate' => 'erbil', 'categories' => ['lake', 'mountain', 'camping'],
             'latitude' => 36.7000, 'longitude' => 44.9200, 'entry_fee' => 0, 'visit_minutes' => 240,
             'road_type' => 'gravel', 'family' => true, 'child' => true, 'car' => true, 'months' => [4, 5, 6, 7, 8],
             'amenities' => ['parking', 'picnic'], 'photos' => ['felaw-spring', 'felaw-boat', 'felaw-island', 'felaw-shore'],
@@ -110,7 +110,7 @@ return [
             'notes' => $t('Nights are cold even in summer. Take your rubbish back with you.', 'الليالي باردة حتى في الصيف. خذ نفاياتك معك.', 'شەوان تەنانەت لە هاوینیشدا ساردن. زبڵەکەت لەگەڵ خۆت ببەرەوە.', 'Şev havînê jî sar in. Çopê xwe bi xwe re bibe.'),
         ],
         [
-            'slug' => 'halgurd-sakran', 'governorate' => 'erbil', 'categories' => ['mountain', 'nature', 'camping'], 'home' => false,
+            'slug' => 'halgurd-sakran', 'governorate' => 'erbil', 'categories' => ['mountain', 'nature', 'camping'],
             'latitude' => 36.7350, 'longitude' => 44.8650, 'elevation' => 3607, 'visit_minutes' => 600,
             'road_type' => 'offroad', 'family' => false, 'child' => false, 'car' => false, 'months' => [6, 7, 8, 9],
             'amenities' => [], 'photos' => ['halgurd'],
@@ -125,7 +125,7 @@ return [
             'notes' => $t('Stay on known paths and go with a guide. Parts of the border area are not safe to walk in.', 'التزم بالمسارات المعروفة واذهب مع دليل. بعض مناطق الحدود غير آمنة للمشي.', 'لە ڕێگا ناسراوەکان لامەدە و لەگەڵ ڕێبەر بڕۆ. هەندێک شوێنی سنوور سەلامەت نین.', 'Ji rêyên naskirî dernekeve û bi rêber re here. Hin deverên sînor ne ewle ne.'),
         ],
         [
-            'slug' => 'dukan-lake', 'governorate' => 'sulaymaniyah', 'categories' => ['lake', 'resort'], 'home' => true,
+            'slug' => 'dukan-lake', 'governorate' => 'sulaymaniyah', 'categories' => ['lake', 'resort'],
             'latitude' => 35.9540, 'longitude' => 44.9530, 'elevation' => 515, 'visit_minutes' => 300,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [4, 5, 6, 9, 10],
             'amenities' => ['parking', 'restaurant', 'toilets', 'lodging', 'picnic'], 'photos' => ['dukan'],
@@ -140,7 +140,7 @@ return [
             'notes' => $t('Swim only where locals swim; the bottom drops quickly.', 'اسبح فقط حيث يسبح أهل المنطقة، فالقاع يهبط سريعًا.', 'تەنها لەو شوێنە مەلە بکە کە خەڵکی ناوچەکە مەلەی لێ دەکەن؛ بنەکەی خێرا قووڵ دەبێت.', 'Tenê li wir avjeniyê bike ku xelkê herêmê dikin; bin zû kûr dibe.'),
         ],
         [
-            'slug' => 'azmar-viewpoint', 'governorate' => 'sulaymaniyah', 'categories' => ['viewpoint', 'mountain'], 'home' => false,
+            'slug' => 'azmar-viewpoint', 'governorate' => 'sulaymaniyah', 'categories' => ['viewpoint', 'mountain'],
             'latitude' => 35.6000, 'longitude' => 45.4900, 'entry_fee' => 0, 'visit_minutes' => 90,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [4, 5, 6, 7, 8, 9, 10],
             'amenities' => ['parking', 'restaurant', 'picnic'], 'photos' => [],
@@ -155,7 +155,7 @@ return [
             'notes' => $t('Snow can close the upper road in winter.', 'قد يغلق الثلج الطريق العلوي شتاءً.', 'لە زستاندا بەفر دەتوانێت ڕێگای سەرەوە دابخات.', 'Zivistanê berf dikare rêya jorîn bigire.'),
         ],
         [
-            'slug' => 'delal-bridge', 'governorate' => 'duhok', 'categories' => ['historical'], 'home' => true,
+            'slug' => 'delal-bridge', 'governorate' => 'duhok', 'categories' => ['historical'],
             'latitude' => 37.1370, 'longitude' => 42.6970, 'entry_fee' => 0, 'visit_minutes' => 60,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [3, 4, 5, 6, 9, 10, 11],
             'amenities' => ['parking', 'restaurant'], 'photos' => ['delal-bridge'],
@@ -170,7 +170,7 @@ return [
             'notes' => $t('The top is uneven and has low sides.', 'سطح الجسر غير مستوٍ وجوانبه منخفضة.', 'سەری پردەکە ناڕێکە و لاکانی نزمن.', 'Serê pirê ne rast e û kêlekên wê nizm in.'),
         ],
         [
-            'slug' => 'amedi', 'governorate' => 'duhok', 'categories' => ['historical', 'mountain', 'village'], 'home' => true,
+            'slug' => 'amedi', 'governorate' => 'duhok', 'categories' => ['historical', 'mountain', 'village'],
             'latitude' => 37.0920, 'longitude' => 43.4880, 'visit_minutes' => 180,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [4, 5, 6, 7, 8, 9, 10],
             'amenities' => ['parking', 'restaurant', 'prayer'], 'photos' => [],
@@ -184,7 +184,7 @@ return [
             ),
         ],
         [
-            'slug' => 'duhok-dam', 'governorate' => 'duhok', 'categories' => ['lake', 'viewpoint'], 'home' => false,
+            'slug' => 'duhok-dam', 'governorate' => 'duhok', 'categories' => ['lake', 'viewpoint'],
             'latitude' => 36.8760, 'longitude' => 43.0030, 'visit_minutes' => 60,
             'road_type' => 'paved', 'family' => true, 'child' => true, 'car' => true, 'months' => [3, 4, 5, 6, 9, 10],
             'amenities' => ['parking', 'restaurant'], 'photos' => [],
@@ -198,7 +198,7 @@ return [
             ),
         ],
         [
-            'slug' => 'halabja-monument', 'governorate' => 'halabja', 'categories' => ['historical'], 'home' => false,
+            'slug' => 'halabja-monument', 'governorate' => 'halabja', 'categories' => ['historical'],
             'latitude' => 35.1800, 'longitude' => 45.9860, 'elevation' => 720, 'visit_minutes' => 90,
             'road_type' => 'paved', 'family' => true, 'child' => null, 'car' => true, 'months' => [1, 2, 3, 4, 5, 9, 10, 11, 12],
             'amenities' => ['parking', 'toilets'], 'photos' => ['halabja-monument'],
@@ -213,7 +213,7 @@ return [
             'notes' => $t('Some of the photographs are hard to look at. Decide beforehand whether children should go in.', 'بعض الصور قاسية. قرر مسبقًا إن كان الأطفال سيدخلون.', 'هەندێک لە وێنەکان سەختن. پێشوەختە بڕیار بدە منداڵ بچێتە ژوورەوە یان نا.', 'Hin wêne giran in. Berê biryar bide ka zarok têkevin hundir an na.'),
         ],
         [
-            'slug' => 'ahmad-awa', 'governorate' => 'halabja', 'categories' => ['waterfall', 'nature', 'resort'], 'home' => true,
+            'slug' => 'ahmad-awa', 'governorate' => 'halabja', 'categories' => ['waterfall', 'nature', 'resort'],
             'latitude' => 35.3000, 'longitude' => 46.0800, 'visit_minutes' => 180,
             'road_type' => 'footpath', 'family' => true, 'child' => true, 'car' => false, 'months' => [4, 5, 6, 7, 8, 9],
             'amenities' => ['parking', 'restaurant', 'toilets', 'picnic'], 'photos' => [],
@@ -228,6 +228,9 @@ return [
             'notes' => $t('Wear shoes that can get wet.', 'البس حذاءً لا بأس أن يبتل.', 'پێڵاوێک لەپێ بکە کە تەڕبوونی ئاسایی بێت.', 'Pêlavên ku dikarin şil bibin li xwe bike.'),
         ],
     ],
+
+    // the six on the homepage, in order
+    'home' => ['erbil-citadel', 'gali-ali-beg', 'felaw-lake', 'rawanduz-canyon', 'delal-bridge', 'dukan-lake'],
 
     'experiences' => [
         [

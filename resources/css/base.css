@@ -1,14 +1,13 @@
 :root {
-    --pine: #0b2622;
-    --ink: #16302c;
-    --teal: #176b64;
-    --sand: #e6b44a;
-    --madder: #a63a26;
-    --indigo: #2b4a73;
-    --paper: #f3eee3;
-    --chalk: #fbfaf7;
-    --stone: #55625e;
-    --rule: rgb(22 48 44 / 0.2);
+    /* Colours that belong to the site itself are set in the admin panel, see App\Support\Theme. */
+    --soft: color-mix(in oklab, var(--ink) 74%, var(--page));
+    --rule: color-mix(in srgb, var(--ink) 20%, transparent);
+    --on-dark-soft: color-mix(in oklab, var(--on-dark) 70%, var(--dark));
+
+    /* Notices keep their meaning whatever the palette. */
+    --open: #176b64;
+    --busy: #e6b44a;
+    --closed: #a63a26;
 
     --display: 'Alegreya', Georgia, serif;
     --text: 'Alegreya Sans', 'Segoe UI', sans-serif;
@@ -20,8 +19,10 @@
     --stitch: 9px;
 
     /* overridden per governorate */
-    --gov: var(--madder);
+    --gov: var(--button);
+    --on-gov: var(--on-button);
     --weave: url('../images/kilim/main.svg');
+    --strip: url('../images/kilim/main.webp');
 }
 
 :lang(ar),
@@ -41,10 +42,10 @@
     --leading: 0.95;
 }
 
-[data-gov='duhok'] { --gov: #5d6b30; --weave: url('../images/kilim/duhok.svg'); }
-[data-gov='erbil'] { --gov: #a63a26; --weave: url('../images/kilim/erbil.svg'); }
-[data-gov='sulaymaniyah'] { --gov: #2b4a73; --weave: url('../images/kilim/sulaymaniyah.svg'); }
-[data-gov='halabja'] { --gov: #8c2f4b; --weave: url('../images/kilim/halabja.svg'); }
+[data-gov='duhok'] { --weave: url('../images/kilim/duhok.svg'); --strip: url('../images/kilim/duhok.webp'); }
+[data-gov='erbil'] { --weave: url('../images/kilim/erbil.svg'); --strip: url('../images/kilim/erbil.webp'); }
+[data-gov='sulaymaniyah'] { --weave: url('../images/kilim/sulaymaniyah.svg'); --strip: url('../images/kilim/sulaymaniyah.webp'); }
+[data-gov='halabja'] { --weave: url('../images/kilim/halabja.svg'); --strip: url('../images/kilim/halabja.webp'); }
 
 *,
 *::before,
@@ -63,7 +64,7 @@ html {
 body {
     font: 400 1.125rem/1.55 var(--text);
     color: var(--ink);
-    background: var(--chalk);
+    background: var(--page);
     overflow-wrap: break-word;
 }
 
@@ -97,11 +98,11 @@ address { font-style: normal; }
 [hidden] { display: none !important; }
 
 :focus-visible {
-    outline: 3px solid var(--sand);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
-::selection { background: var(--sand); color: var(--pine); }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 .wrap {
     width: 100%;
@@ -125,31 +126,28 @@ address { font-style: normal; }
     inset-inline-start: 1rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background: var(--sand);
+    background: var(--accent);
 }
 
 .skip:focus { inset-block-start: 1rem; }
 
 .kilim {
-    height: 57px;
-    background: var(--weave) center / auto 100% repeat-x;
+    height: clamp(64px, 6.4vw, 92px);
+    background: var(--strip) center / auto 100% repeat-x;
 }
-
-.kilim[data-gov],
-[data-gov] .kilim { height: 51px; }
 
 .button {
     display: inline-block;
     padding: 0.8rem 1.4rem 0.85rem;
-    background: var(--madder);
-    color: #fff;
+    background: var(--button);
+    color: var(--on-button);
     font-weight: 700;
     line-height: 1.3;
     border-radius: 2px;
     transition: background-color 0.2s;
 }
 
-.button:hover { background: #86291a; }
+.button:hover { background: color-mix(in oklab, var(--button) 82%, black); }
 
 .button-quiet {
     background: transparent;
@@ -158,7 +156,7 @@ address { font-style: normal; }
 }
 
 .button-quiet:hover,
-.button-quiet[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.button-quiet[aria-pressed='true'] { background: var(--ink); color: var(--page); }
 
 /* running stitch underline */
 .link {
@@ -172,13 +170,13 @@ address { font-style: normal; }
 
 h2 + p { margin-block-start: 0.7rem; }
 
-.quiet { color: var(--stone); }
+.quiet { color: var(--soft); }
 
 .photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    background: var(--paper);
+    background: var(--panel);
 }
 
 .photo-woven {

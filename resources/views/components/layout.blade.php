@@ -8,7 +8,7 @@
     $localUrl = fn (string $code) => $name
         ? route($name, [...$route->parameters(), 'locale' => $code])
         : route('home', ['locale' => $code]);
-    $siteName = __('site.footer.site');
+    $siteName = site_text('site.name');
     $description = Str::limit(strip_tags($description ?? site_text('home.intro')), 160);
 @endphp
 
@@ -19,7 +19,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' · '.$siteName : $siteName }}</title>
     <meta name="description" content="{{ $description }}">
-    <meta name="theme-color" content="#0b2622">
+    <meta name="theme-color" content="{{ App\Support\Theme::colors()['dark'] }}">
     @if ($index)
         <link rel="canonical" href="{{ $localUrl($locale) }}">
         @foreach ($locales as $code => $info)
@@ -38,19 +38,19 @@
         <meta property="og:image" content="{{ url($image) }}">
         <meta name="twitter:card" content="summary_large_image">
     @endif
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ App\Support\Theme::picture('favicon') ?? asset('favicon.svg') }}">
     @if ($schema)
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>{!! App\Support\Theme::css() !!}</style>
 </head>
 <body class="page-{{ $page }}">
     <a class="skip" href="#main">{{ __('site.nav.skip') }}</a>
 
     <header class="masthead" data-masthead>
         <a class="wordmark" href="{{ route('home') }}">
-            <x-mark />
-            <span>{{ $siteName }}</span>
+            <x-logo :name="$siteName" />
         </a>
 
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>

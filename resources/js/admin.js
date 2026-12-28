@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import '../css/location-picker.css';
+import '../css/admin.css';
 
 const HOME = [36.2, 44.4];
 

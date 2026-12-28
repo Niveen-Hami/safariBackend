@@ -3,28 +3,28 @@
 .page-map .masthead { padding-inline: var(--gutter); }
 
 .atlas { position: relative; display: grid; grid-template-columns: minmax(21rem, 27rem) 1fr; height: 100%; }
-.atlas-side { overflow-y: auto; background: var(--chalk); }
+.atlas-side { overflow-y: auto; background: var(--page); }
 .atlas-head { padding-block-end: 1.3rem; }
 .atlas-head h1 { padding: 1.4rem 1.4rem 0; font-size: 2.9rem; }
 :lang(ar) .atlas-head h1, :lang(ckb) .atlas-head h1 { font-size: 2.1rem; }
 .atlas-head p { padding: 0.5rem 1.4rem 0; line-height: 1.45; }
 :lang(ar) .atlas-head p, :lang(ckb) .atlas-head p { line-height: 1.8; }
 
-.atlas-filters { display: grid; gap: 0.9rem; padding: 1.1rem 1.4rem; background: var(--paper); }
+.atlas-filters { display: grid; gap: 0.9rem; padding: 1.1rem 1.4rem; background: var(--panel); }
 .atlas-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
 .atlas-tools .button { padding: 0.5rem 0.9rem 0.55rem; }
 .atlas-status:empty { display: none; }
-.atlas-status { font-size: 1rem; line-height: 1.4; color: var(--stone); }
+.atlas-status { font-size: 1rem; line-height: 1.4; color: var(--soft); }
 
 .atlas-list a { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: 0.8rem 1.4rem; border-block-end: 1px solid var(--rule); border-inline-start: 5px solid transparent; }
 .atlas-list .photo { height: 5.4rem; }
 .atlas-list .photo-woven { background-size: auto 86px; }
-.atlas-list li > a:hover, .atlas-list li.lit > a { background: var(--paper); border-inline-start-color: var(--gov); }
+.atlas-list li > a:hover, .atlas-list li.lit > a { background: var(--panel); border-inline-start-color: var(--gov); }
 .atlas-list strong { display: block; font: 800 1.3rem/1.2 var(--display); }
 :lang(ar) .atlas-list strong, :lang(ckb) .atlas-list strong { font-size: 1.05rem; line-height: 1.6; }
-.atlas-list small { display: block; font-size: 1rem; line-height: 1.35; color: var(--stone); }
+.atlas-list small { display: block; font-size: 1rem; line-height: 1.35; color: var(--soft); }
 .atlas-list .km:empty { display: none; }
-.atlas-list .km { color: var(--madder); font-weight: 700; }
+.atlas-list .km { color: var(--button); font-weight: 700; }
 .atlas-none { padding: 2rem 1.4rem; }
 
 .atlas-map, .map { height: 100%; }
@@ -40,7 +40,7 @@
         z-index: 2;
         height: 72%;
         padding-block-end: 5rem;
-        border-block-start: 6px solid var(--madder);
+        border-block-start: 6px solid var(--button);
         transition: transform 0.35s ease-out, visibility 0.35s;
     }
 
