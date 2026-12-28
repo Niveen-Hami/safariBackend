@@ -59,7 +59,7 @@
 
         <div class="menu" id="menu">
             <nav aria-label="{{ __('site.nav.menu') }}">
-                @foreach (['map' => 'map', 'destinations.index' => 'destinations', 'governorates.index' => 'governorates', 'experiences.index' => 'experiences', 'about' => 'about', 'contact' => 'contact'] as $target => $label)
+                @foreach (['map' => 'map', 'destinations.index' => 'destinations', 'governorates.index' => 'governorates', 'experiences.index' => 'experiences', 'businesses.index' => 'businesses', 'about' => 'about', 'contact' => 'contact'] as $target => $label)
                     <a href="{{ route($target) }}" @if (Str::before($name ?? '', '.') === Str::before($target, '.')) aria-current="page" @endif>{{ __('site.nav.'.$label) }}</a>
                 @endforeach
             </nav>
@@ -92,6 +92,8 @@
                     <a href="{{ route('destinations.index') }}">{{ __('site.nav.destinations') }}</a>
                     <a href="{{ route('governorates.index') }}">{{ __('site.nav.governorates') }}</a>
                     <a href="{{ route('experiences.index') }}">{{ __('site.nav.experiences') }}</a>
+                    <a href="{{ route('businesses.index') }}">{{ __('site.nav.businesses') }}</a>
+                    <a href="{{ route('businesses.create') }}">{{ __('site.business.add') }}</a>
                     <a href="{{ route('about') }}">{{ __('site.nav.about') }}</a>
                     <a href="{{ route('contact') }}">{{ __('site.nav.contact') }}</a>
                 </nav>

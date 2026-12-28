@@ -13,6 +13,8 @@ return [
     'home.season_title' => 'Good to visit in :month',
     'home.picks_title' => 'Places we keep going back to',
     'home.picks_all' => 'All destinations',
+    'home.businesses_title' => 'Most visited businesses',
+    'home.businesses_all' => 'All businesses',
     'home.ways_title' => 'Ways to spend a day',
     'home.ways_all' => 'All experiences',
     'app.title' => 'The Safari Kurdistan app is on its way',

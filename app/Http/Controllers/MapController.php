@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Business;
 use App\Models\Category;
 use App\Models\Destination;
 use App\Support\MapPoints;
@@ -17,6 +18,7 @@ class MapController extends Controller
             'governorate' => null,
             'destinations' => $destinations,
             'points' => MapPoints::from($destinations),
+            'businesses' => MapPoints::businesses(Business::visible()->with(['governorate', 'type', 'media'])->get()),
             'categories' => Category::usedBy($destinations),
         ]);
     }

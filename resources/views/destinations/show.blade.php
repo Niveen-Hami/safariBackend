@@ -1,7 +1,6 @@
 @php
     $gov = $destination->governorate;
     $photos = $destination->media->where('kind', 'image')->values();
-    $clips = $destination->media->where('kind', '!=', 'image')->values();
     $yesNo = fn (?bool $value) => $value === null ? null : __('site.place.'.($value ? 'yes' : 'no'));
     $minutes = $destination->visit_minutes;
 
@@ -33,6 +32,9 @@
         'geo' => $destination->hasCoordinates()
             ? ['@type' => 'GeoCoordinates', 'latitude' => $destination->latitude, 'longitude' => $destination->longitude]
             : null,
+        'aggregateRating' => $destination->reviews_count
+            ? ['@type' => 'AggregateRating', 'ratingValue' => round($destination->rating, 1), 'reviewCount' => $destination->reviews_count]
+            : null,
         'address' => ['@type' => 'PostalAddress', 'addressRegion' => $gov->name, 'addressCountry' => 'IQ'],
     ], fn ($value) => $value !== null && $value !== []);
 @endphp
@@ -59,6 +61,8 @@
                         @if ($notice->body) <span>{{ $notice->body }}</span> @endif
                     </div>
                 @endif
+
+                <x-rating :value="$destination->rating" :count="$destination->reviews_count" />
 
                 <p class="arrival-actions">
                     @if ($destination->hasCoordinates() || $destination->map_url)
@@ -120,56 +124,13 @@
             </div>
         </div>
 
-        @if ($photos->count() > 1 || $clips->isNotEmpty())
-            <section class="album wrap" data-album aria-label="{{ __('site.place.gallery') }}">
-                @foreach ($photos as $photo)
-                    <a href="{{ $photo->src() }}" data-photo data-caption="{{ $photo->credit ? '© '.$photo->credit : $photo->alt }}" aria-label="{{ __('site.place.open_photo') }}">
-                        <x-photo :media="$photo" :alt="$destination->name" />
-                    </a>
-                @endforeach
-                @foreach ($clips as $clip)
-                    @if ($clip->youtubeId())
-                        <button type="button" class="clip" data-youtube="{{ $clip->youtubeId() }}">
-                            <img src="https://i.ytimg.com/vi/{{ $clip->youtubeId() }}/hqdefault.jpg" alt="{{ $clip->alt ?: $destination->name }}" loading="lazy" width="480" height="360">
-                            <span>{{ __('site.place.play') }}</span>
-                        </button>
-                    @elseif ($clip->path)
-                        <video controls preload="metadata" src="{{ $clip->src() }}" aria-label="{{ $clip->alt ?: $destination->name }}"></video>
-                    @endif
-                @endforeach
-            </section>
-            <template id="viewer">
-                <dialog class="viewer" aria-label="{{ __('site.place.gallery') }}">
-                    <img alt="">
-                    <div class="viewer-bar">
-                        <p></p>
-                        <button class="link" type="button" data-step="-1">{{ __('site.place.prev') }}</button>
-                        <button class="link" type="button" data-step="1">{{ __('site.place.next') }}</button>
-                        <button class="link" type="button" data-close>{{ __('site.nav.close') }}</button>
-                    </div>
-                </dialog>
-            </template>
-        @endif
+        <x-album :media="$destination->media" :name="$destination->name" />
 
-        @if ($destination->hasCoordinates())
-            <section class="whereabouts">
-                <x-mini-map :points="App\Support\MapPoints::from([$destination])" :label="__('site.place.where')" />
-                <div class="whereabouts-text">
-                    <h2>{{ __('site.place.where') }}</h2>
-                    <p>{{ $destination->address ?: $gov->name }}</p>
-                    <p class="coordinates" dir="ltr">{{ number_format($destination->latitude, 4) }}° N, {{ number_format($destination->longitude, 4) }}° E</p>
-                    <p><a class="link" href="{{ route('governorates.show', $gov) }}#place-{{ $destination->id }}">{{ __('site.place.on_map') }}</a></p>
-                    <div class="pass-on">
-                        <div class="qr" aria-hidden="true">{!! $qr !!}</div>
-                        <div>
-                            <p>{{ __('site.place.qr') }}</p>
-                            <a class="link" href="https://wa.me/?text={{ rawurlencode($destination->name.' '.route('destinations.show', $destination)) }}" rel="noopener" target="_blank">{{ __('site.place.whatsapp') }}</a>
-                            <button class="link" type="button" data-share="{{ route('destinations.show', $destination) }}" data-title="{{ $destination->name }}" data-done="{{ __('site.place.copied') }}">{{ __('site.place.share') }}</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        @endif
+        <x-whereabouts :place="$destination" :points="App\Support\MapPoints::from([$destination])" :url="route('destinations.show', $destination)" :on-map="route('governorates.show', $gov).'#place-'.$destination->id" :qr="$qr" />
+
+        <x-around :groups="$around" :destination="$destination" />
+
+        <x-voices :subject="$destination" :reviews="$voices['reviews']" :files="$voices['files']" :my-review="$voices['myReview']" :my-files="$voices['myFiles']" />
 
         @if (count($nearby))
             <section class="nearby wrap">

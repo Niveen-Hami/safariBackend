@@ -12,6 +12,8 @@ return [
     'home.season_title' => 'Cihên xweş ji bo :month',
     'home.picks_title' => 'Cihên ku em her tim lê vedigerin',
     'home.picks_all' => 'Hemû cih',
+    'home.businesses_title' => 'Karsaziyên herî zêde serdankirî',
+    'home.businesses_all' => 'Hemû karsazî',
     'home.ways_title' => 'Rojekê çawa derbas bikî',
     'home.ways_all' => 'Hemû serpêhatî',
     'app.title' => 'Sepana Safari Kurdistan di rê de ye',

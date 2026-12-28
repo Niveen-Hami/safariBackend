@@ -24,9 +24,7 @@ document.querySelector('[data-share]')?.addEventListener('click', async ({ curre
     button.textContent = done;
 });
 
-const album = document.querySelector('[data-album]');
-
-if (album) {
+document.querySelectorAll('[data-album]').forEach((album) => {
     const photos = [...album.querySelectorAll('[data-photo]')];
     const rtl = document.documentElement.dir === 'rtl';
     let viewer;
@@ -69,4 +67,59 @@ if (album) {
         box.append(frame);
         clip.replaceWith(box);
     }));
-}
+});
+
+document.querySelectorAll('[data-confirm]').forEach((form) => form.addEventListener('submit', (event) => {
+    if (!confirm(form.dataset.confirm)) event.preventDefault();
+}));
+
+const seconds = (file) => new Promise((resolve) => {
+    const video = document.createElement('video');
+    const done = () => {
+        URL.revokeObjectURL(video.src);
+        resolve(video.duration || 0);
+    };
+    video.preload = 'metadata';
+    video.onloadedmetadata = done;
+    video.onerror = done;
+    video.src = URL.createObjectURL(file);
+});
+
+document.querySelectorAll('[data-upload]').forEach((form) => {
+    const input = form.querySelector('[type="file"]');
+    const problem = form.querySelector('[data-problem]');
+    const limits = form.dataset;
+
+    const refused = async (file) => {
+        const video = file.type.startsWith('video/');
+        if (file.size > (video ? limits.videoMb : limits.photoMb) * 1024 * 1024) return true;
+
+        return video && await seconds(file) > Number(limits.seconds) + 1;
+    };
+
+    input.addEventListener('change', async () => {
+        const bad = (await Promise.all([...input.files].map(refused))).some(Boolean);
+        problem.textContent = bad ? limits.refused : '';
+        if (bad) input.value = '';
+    });
+
+    form.addEventListener('submit', () => {
+        const button = form.querySelector('[type="submit"]');
+        button.textContent = limits.busy;
+        button.disabled = true;
+    });
+});
+
+document.querySelector('[data-here]')?.addEventListener('click', async ({ currentTarget: button }) => {
+    const { busy, done, denied } = button.dataset;
+    button.textContent = busy;
+
+    try {
+        const here = await locate();
+        button.form.elements.latitude.value = here.lat.toFixed(7);
+        button.form.elements.longitude.value = here.lng.toFixed(7);
+        button.textContent = done;
+    } catch {
+        button.textContent = denied;
+    }
+});

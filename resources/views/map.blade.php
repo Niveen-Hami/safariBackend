@@ -26,6 +26,15 @@
                         <label class="tick"><input type="checkbox" name="for" value="{{ $suit }}"><span>{{ __('site.filters.'.$suit) }}</span></label>
                     @endforeach
                 </fieldset>
+                @if ($businesses->isNotEmpty())
+                    <fieldset>
+                        <legend>{{ __('site.map.also') }}</legend>
+                        @foreach (App\Enums\BusinessGroup::cases() as $group)
+                            @continue(! $businesses->contains('group', $group->value))
+                            <label class="tick"><input type="checkbox" name="extra" value="{{ $group->value }}"><span>{{ __('site.business.short.'.$group->value) }}</span></label>
+                        @endforeach
+                    </fieldset>
+                @endif
                 <div class="atlas-tools">
                     <button class="button button-quiet" type="button" data-near data-on="{{ __('site.map.near_on') }}" data-busy="{{ __('site.map.locating') }}">{{ __('site.map.near') }}</button>
                     <button class="link" type="reset" data-clear hidden>{{ __('site.filters.clear') }}</button>
@@ -65,6 +74,7 @@
         </div>
 
         <button class="atlas-switch button" type="button" data-switch data-list-label="{{ __('site.map.show_list') }}" data-map-label="{{ __('site.map.show_map') }}">{{ __('site.map.show_list') }}</button>
+        <script type="application/json" data-extras>{!! json_encode($businesses, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
         <script type="application/json" data-points>{!! json_encode($points, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     </div>
 </x-layout>

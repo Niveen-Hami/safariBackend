@@ -29,6 +29,7 @@ class GovernorateController extends Controller
             'governorate' => $governorate,
             'destinations' => $destinations,
             'points' => MapPoints::from($destinations),
+            'businesses' => MapPoints::businesses($governorate->businesses()->published()->with(['governorate', 'type', 'media'])->get()),
             'categories' => Category::usedBy($destinations),
         ]);
     }

@@ -2,19 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\CountsVisits;
+use App\Models\Business;
 use App\Models\Category;
 use App\Models\Destination;
-use App\Models\DestinationStat;
 use App\Models\Governorate;
 use App\Support\Distance;
+use App\Support\Nearby;
 use App\Support\PlaceFilters;
 use App\Support\QrCode;
+use App\Support\Voices;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class DestinationController extends Controller
 {
+    use CountsVisits;
+
     public function index(Request $request): View
     {
         $filters = PlaceFilters::fromRequest($request);
@@ -34,38 +39,22 @@ class DestinationController extends Controller
     {
         abort_unless($destination->isVisible(), 404);
 
-        $destination->load(['categories', 'amenities', 'media', 'currentNotice', 'experiences' => fn ($query) => $query->published()]);
+        $destination->load(['categories', 'amenities', 'media', 'currentNotice', 'experiences' => fn ($query) => $query->published()])->loadRating();
 
-        if (! $this->looksAutomated($request)) {
-            DestinationStat::record($destination, 'views');
-        }
+        $this->count($request, $destination, 'views');
 
         return view('destinations.show', [
             'destination' => $destination,
             'nearby' => $this->nearby($destination),
+            'around' => Nearby::businesses($destination)->groupBy(fn (Business $business) => $business->type->group->value),
+            'voices' => Voices::about($destination, $request->user()),
             'qr' => QrCode::svg(route('destinations.show', $destination)),
         ]);
     }
 
     public function directions(Request $request, Destination $destination): RedirectResponse
     {
-        abort_unless($destination->isVisible(), 404);
-        abort_unless($destination->hasCoordinates() || $destination->map_url, 404);
-
-        if (! $this->looksAutomated($request)) {
-            DestinationStat::record($destination, 'directions');
-        }
-
-        if (! $destination->hasCoordinates()) {
-            return redirect()->away($destination->map_url);
-        }
-
-        $point = $destination->latitude.','.$destination->longitude;
-        $onApple = preg_match('/iPhone|iPad|Macintosh/', (string) $request->userAgent());
-
-        return redirect()->away($onApple
-            ? "https://maps.apple.com/?daddr=$point"
-            : "https://www.google.com/maps/dir/?api=1&destination=$point");
+        return $this->openDirections($request, $destination);
     }
 
     private function nearby(Destination $destination): iterable
@@ -82,10 +71,5 @@ class DestinationController extends Controller
             ->each(fn (Destination $other) => $other->setAttribute('km', Distance::between($destination, $other)))
             ->sortBy('km')
             ->take(3);
-    }
-
-    private function looksAutomated(Request $request): bool
-    {
-        return ! $request->userAgent() || preg_match('/bot|crawl|spider|preview|curl/i', $request->userAgent());
     }
 }

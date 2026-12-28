@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Business;
 use App\Models\Destination;
 use App\Models\Experience;
 use App\Models\Governorate;
@@ -20,6 +21,7 @@ class HomeController extends Controller
                 ->get(),
             'places' => $places,
             'picks' => Homepage::picks($places),
+            'businesses' => Business::visible()->forCards()->popular()->limit(6)->get(),
             'experiences' => Experience::published()->with('media')->orderBy('sort')->limit(4)->get(),
             'sections' => Homepage::visibleSections(),
             'hero' => Homepage::hero(),

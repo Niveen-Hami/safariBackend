@@ -12,6 +12,8 @@ return [
     'home.season_title' => 'شوێنی گونجاو بۆ :month',
     'home.picks_title' => 'ئەو شوێنانەی هەمیشە دەگەڕێینەوە بۆیان',
     'home.picks_all' => 'هەموو شوێنەکان',
+    'home.businesses_title' => 'پڕبینراوترین شوێنەکان',
+    'home.businesses_all' => 'هەموو شوێنەکان',
     'home.ways_title' => 'ڕۆژێک چۆن بەسەر دەبەیت',
     'home.ways_all' => 'هەموو ئەزموونەکان',
     'app.title' => 'ئەپی سەفاری کوردستان بەڕێوەیە',

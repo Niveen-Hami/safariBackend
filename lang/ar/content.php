@@ -12,6 +12,8 @@ return [
     'home.season_title' => 'أماكن تناسب شهر :month',
     'home.picks_title' => 'أماكن نعود إليها دائمًا',
     'home.picks_all' => 'كل الوجهات',
+    'home.businesses_title' => 'الأنشطة الأكثر زيارة',
+    'home.businesses_all' => 'كل الأنشطة',
     'home.ways_title' => 'كيف تقضي يومك',
     'home.ways_all' => 'كل التجارب',
     'app.title' => 'تطبيق سفاري كوردستان في الطريق',

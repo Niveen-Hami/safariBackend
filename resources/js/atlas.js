@@ -26,7 +26,7 @@ function marker(point) {
         alt: point.name,
         riseOnHover: true,
         icon: L.divIcon({
-            className: `pin${point.notice ? ` pin-${point.notice}` : ''}`,
+            className: ['pin', point.notice && `pin-${point.notice}`, point.group && 'pin-small'].filter(Boolean).join(' '),
             html: PIN,
             iconSize: [30, 42],
             iconAnchor: [15, 41],
@@ -150,8 +150,16 @@ if (atlas) {
         fit();
     };
 
-    form.addEventListener('change', filter);
-    form.addEventListener('reset', () => setTimeout(filter));
+    // Restaurants, hotels and the like stay off the map until somebody asks for them.
+    const extras = JSON.parse(atlas.querySelector('[data-extras]').textContent)
+        .map((point) => ({ group: point.group, pin: marker(point).bindPopup(() => card(point, box.dataset), { minWidth: 272, maxWidth: 272, autoPanPadding: [16, 24] }) }));
+
+    const showExtras = () => extras.forEach(({ group, pin }) => {
+        form.querySelector(`[name="extra"][value="${group}"]`).checked ? pin.addTo(map) : pin.remove();
+    });
+
+    form.addEventListener('change', ({ target }) => (target.name === 'extra' ? showExtras() : filter()));
+    form.addEventListener('reset', () => setTimeout(() => { filter(); showExtras(); }));
     form.addEventListener('submit', (event) => event.preventDefault());
 
     const near = atlas.querySelector('[data-near]');
