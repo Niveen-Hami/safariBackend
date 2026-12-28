@@ -3,23 +3,20 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $password = config('app.admin.password')
+            ?: throw new RuntimeException('Set ADMIN_PASSWORD in .env before seeding.');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrNew(['email' => config('app.admin.email')])
+            ->forceFill(['name' => 'Admin', 'password' => $password, 'role' => 'admin', 'is_active' => true])
+            ->save();
+
+        $this->call(DemoContentSeeder::class);
     }
 }
